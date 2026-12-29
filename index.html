@@ -3,27 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#FAF6EE" />
+  <meta name="theme-color" content="#FFF5F7" />
   <title>与你一起的每个瞬间 · Ours</title>
-  <meta name="description" content="把心动的碎片，折进同一页星光里。" />
+  <meta name="description" content="现实里的每一次心动，与游戏里并肩看过的每一片星海。" />
   <style>
     :root {
-      --paper: #FAF6EE;
-      --paper-deep: #F2EADB;
-      --card: #FFFDF9;
-      --ink: #2A2624;
-      --ink-soft: #6C635B;
-      --ink-faint: #9B9086;
-      --line: #E6DDD0;
-      --starlight: #26437D;
-      --starlight-soft: #DCE7F7;
-      --blush: #D98B86;
-      --blush-soft: #F9E6E4;
-      --apricot: #E5B97C;
+      --bg-top: #FFF6F8;
+      --bg-mid: #FFEBF1;
+      --bg-bottom: #FCE4EC;
+      --glass: rgba(255, 255, 255, 0.80);
+      --glass-strong: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --rose-line: rgba(216, 112, 147, 0.18);
+      --rose: #C85A82;
+      --rose-deep: #A9446B;
+      --rose-mid: #DF7B9F;
+      --rose-soft: #FDE7EF;
+      --rose-tint: #FFF1F5;
+      --rose-gold: #D98E99;
+      --ink: #34212A;
+      --ink-soft: #755866;
+      --ink-faint: #A38492;
       --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
       --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --shadow-paper: 0 14px 36px rgba(42, 38, 36, 0.08), 0 2px 8px rgba(42, 38, 36, 0.04);
-      --shadow-lift: 0 20px 44px rgba(38, 67, 125, 0.12), 0 4px 12px rgba(42, 38, 36, 0.05);
+      --shadow-soft: 0 12px 32px rgba(190, 86, 126, 0.10), 0 2px 8px rgba(190, 86, 126, 0.05);
+      --shadow-card: 0 16px 38px rgba(185, 84, 124, 0.12), 0 2px 8px rgba(52, 33, 42, 0.04);
+      --shadow-pill: 0 8px 20px rgba(200, 90, 130, 0.24);
     }
 
     *, *::before, *::after {
@@ -35,34 +40,24 @@
     html {
       scroll-behavior: smooth;
       -webkit-tap-highlight-color: transparent;
-      background-color: var(--paper);
+      background-color: var(--bg-top);
     }
 
     body {
       font-family: var(--sans);
       color: var(--ink);
       background:
-        radial-gradient(circle at 12% 8%, rgba(229, 185, 124, 0.16), transparent 42%),
-        radial-gradient(circle at 88% 22%, rgba(217, 139, 134, 0.14), transparent 44%),
-        radial-gradient(circle at 50% 78%, rgba(184, 212, 238, 0.2), transparent 52%),
-        var(--paper);
-      line-height: 1.75;
+        radial-gradient(circle at 12% 6%, rgba(255, 205, 222, 0.45), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(249, 198, 219, 0.42), transparent 46%),
+        radial-gradient(circle at 50% 62%, rgba(255, 226, 236, 0.55), transparent 55%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      line-height: 1.72;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    /* 柔和细微纸张纹理，纯内联 SVG 无外链 */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    #ambient-canvas {
+    /* 飘落樱花花瓣画布 */
+    #sakura-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -71,13 +66,78 @@
       z-index: 2;
     }
 
+    /* 顶部粘性毛玻璃导航 */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 246, 249, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(216, 112, 147, 0.14);
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-bloom {
+      width: 10px;
+      height: 10px;
+      border-radius: 50% 50% 50% 2px;
+      transform: rotate(-45deg);
+      background: linear-gradient(135deg, #F49BB8, var(--rose));
+      box-shadow: 0 0 0 4px rgba(216, 112, 147, 0.16);
+      flex-shrink: 0;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-nav a {
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      text-decoration: none;
+      padding: 3px 2px;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .header-nav a:hover,
+    .header-nav a:focus-visible {
+      color: var(--rose);
+      outline: none;
+    }
+
     .page-shell {
       position: relative;
       z-index: 3;
       width: 100%;
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 16px 16px 76px;
+      padding: 16px 14px 76px;
       overflow-x: clip;
     }
 
@@ -86,547 +146,565 @@
       max-width: 100%;
     }
 
-    /* 顶部极简导航条 */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 4px 16px;
+    /* 首屏樱花粉毛玻璃杂志封面 Hero（全部原生比例，绝不拉伸发糊） */
+    .hero-panel {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 241, 246, 0.82) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 20px 16px 18px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
     }
 
-    .brand {
+    .hero-copy {
+      text-align: center;
+      padding: 2px 4px 0;
+    }
+
+    .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      font-family: var(--serif);
-      font-size: 1.02rem;
-      letter-spacing: 0.12em;
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--blush), var(--apricot));
-      box-shadow: 0 0 0 4px rgba(217, 139, 134, 0.16);
-    }
-
-    .top-nav {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .top-nav a {
-      font-size: 0.88rem;
-      color: var(--ink-soft);
-      text-decoration: none;
-      padding: 4px 2px;
-      border-bottom: 1px solid transparent;
-      transition: color 0.25s ease, border-color 0.25s ease;
-    }
-
-    .top-nav a:hover,
-    .top-nav a:focus-visible {
-      color: var(--starlight);
-      border-bottom-color: rgba(38, 67, 125, 0.35);
-      outline: none;
-    }
-
-    /* 首屏星夜电影画幅 Hero */
-    .hero-card {
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      background: #1B3678;
-      box-shadow: var(--shadow-lift);
-      border: 1px solid rgba(255, 253, 249, 0.65);
-      min-height: 510px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-
-    .hero-photo {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      /* 手机端锁定双人居中、完整露出圆月与热气球 */
-      object-position: 41% 48%;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    .hero-card:hover .hero-photo {
-      transform: scale(1.025);
-    }
-
-    /* 只压上下边缘，保留中下部人物与热气球清透原色 */
-    .hero-scrim-top {
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 48%;
-      background: linear-gradient(180deg, rgba(13, 28, 66, 0.78) 0%, rgba(16, 33, 74, 0.34) 58%, rgba(16, 33, 74, 0) 100%);
-      pointer-events: none;
-    }
-
-    .hero-scrim-bottom {
-      position: absolute;
-      inset: auto 0 0 0;
-      height: 36%;
-      background: linear-gradient(0deg, rgba(13, 28, 66, 0.78) 0%, rgba(16, 33, 74, 0.28) 58%, rgba(16, 33, 74, 0) 100%);
-      pointer-events: none;
-    }
-
-    .hero-top {
-      position: relative;
-      z-index: 2;
-      padding: 26px 20px 0;
-      color: #FFFFFF;
-      max-width: 560px;
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 13px;
+      gap: 6px;
+      padding: 4px 13px;
       border-radius: 999px;
-      background: rgba(255, 253, 249, 0.2);
-      border: 1px solid rgba(255, 253, 249, 0.36);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: var(--rose-soft);
+      border: 1px solid rgba(200, 90, 130, 0.2);
+      color: var(--rose);
       font-size: 0.78rem;
       letter-spacing: 0.08em;
-      color: #FFFFFF;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero-title {
       font-family: var(--serif);
       font-weight: 600;
-      font-size: clamp(1.7rem, 6.2vw, 2.85rem);
-      line-height: 1.28;
-      letter-spacing: 0.04em;
-      color: #FFFFFF;
-      text-shadow: 0 3px 20px rgba(10, 20, 48, 0.56);
+      font-size: clamp(1.66rem, 6.2vw, 2.55rem);
+      line-height: 1.3;
+      letter-spacing: 0.05em;
+      color: var(--ink);
     }
 
     .hero-sub {
-      margin-top: 10px;
-      font-size: clamp(0.9rem, 3.2vw, 1.04rem);
-      color: rgba(255, 252, 246, 0.96);
-      letter-spacing: 0.03em;
-      text-shadow: 0 2px 12px rgba(10, 20, 48, 0.48);
+      margin: 10px auto 0;
+      max-width: 44ch;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      line-height: 1.75;
     }
 
-    .hero-bottom {
-      position: relative;
-      z-index: 2;
-      padding: 0 20px 22px;
+    .hero-cta-row {
+      margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px;
+      justify-content: center;
+      gap: 9px;
     }
 
-    .hero-caption-note {
-      color: rgba(255, 250, 242, 0.9);
-      font-size: 0.86rem;
-      line-height: 1.55;
-      text-shadow: 0 2px 10px rgba(13, 26, 58, 0.48);
+    .hero-letter-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--rose);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(200, 90, 130, 0.45);
+      padding-bottom: 1px;
     }
 
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-primary {
+    .btn-rose {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 10px 18px;
+      padding: 9px 18px;
       border-radius: 999px;
-      background: #FFFDF9;
-      color: var(--starlight);
-      font-size: 0.88rem;
+      border: none;
+      background: linear-gradient(135deg, var(--rose-mid), var(--rose));
+      color: #FFFFFF;
+      font-size: 0.87rem;
       font-weight: 600;
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: 0 8px 22px rgba(15, 28, 63, 0.24);
-      transition: transform 0.22s ease, background-color 0.22s ease;
+      cursor: pointer;
+      box-shadow: var(--shadow-pill);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-primary:hover,
-    .btn-primary:focus-visible {
+    .btn-rose:hover,
+    .btn-rose:focus-visible {
       transform: translateY(-1px);
-      background: #FFF8EE;
+      box-shadow: 0 10px 24px rgba(200, 90, 130, 0.32);
       outline: none;
     }
 
-    .btn-ghost {
+    .btn-glass {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 10px 15px;
+      padding: 9px 15px;
       border-radius: 999px;
-      background: rgba(255, 253, 249, 0.18);
-      color: #FFFDF8;
-      font-size: 0.85rem;
-      border: 1px solid rgba(255, 253, 249, 0.34);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(200, 90, 130, 0.24);
+      background: rgba(255, 255, 255, 0.84);
+      color: var(--rose-deep);
+      font-size: 0.86rem;
+      font-weight: 500;
+      text-decoration: none;
       cursor: pointer;
-      transition: background-color 0.22s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn-ghost:hover,
-    .btn-ghost:focus-visible {
-      background: rgba(255, 253, 249, 0.28);
+    .btn-glass:hover,
+    .btn-glass:focus-visible {
+      background: var(--rose-tint);
+      border-color: rgba(200, 90, 130, 0.42);
       outline: none;
     }
 
-    /* 章节容器与标题 */
-    .section-block {
-      margin-top: 52px;
-    }
-
-    .section-head {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 22px;
-      padding: 0 4px;
-    }
-
-    .section-title {
-      font-family: var(--serif);
-      font-size: clamp(1.38rem, 4.4vw, 1.78rem);
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: 0.04em;
-    }
-
-    .section-desc {
-      font-size: 0.93rem;
-      color: var(--ink-soft);
-      max-width: 56ch;
-    }
-
-    /* 第一章：实拍主角拍立得专题卡 */
-    .spotlight-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: var(--shadow-paper);
+    /* 首屏高清双拼视觉区：主 16:9 樱花小屋双人 + 下方双 3:4 真人高清精选 */
+    .hero-showcase {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 18px;
-      align-items: center;
+      gap: 11px;
+    }
+
+    .hero-main-frame {
       position: relative;
-      max-width: 100%;
-    }
-
-    .spotlight-card > * {
-      min-width: 0;
-    }
-
-    .tape-strip {
-      position: absolute;
-      top: -10px;
-      left: 28px;
-      width: 68px;
-      height: 22px;
-      background: rgba(229, 185, 124, 0.42);
-      border: 1px solid rgba(212, 165, 102, 0.28);
-      transform: rotate(-3deg);
-      border-radius: 2px;
-      pointer-events: none;
-    }
-
-    .photo-frame {
-      position: relative;
+      border-radius: 18px;
       overflow: hidden;
-      border-radius: 14px;
-      background: var(--paper-deep);
+      background: #FDEBF1;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 12px 28px rgba(190, 86, 126, 0.14);
+      aspect-ratio: 16 / 9;
       cursor: zoom-in;
       display: block;
       width: 100%;
-      border: none;
       padding: 0;
-      text-align: left;
     }
 
-    .photo-frame img {
-      display: block;
+    .hero-main-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      user-select: none;
-      -webkit-user-drag: none;
+      object-position: 58% 56%;
+      display: block;
     }
 
-    .photo-frame:hover img {
-      transform: scale(1.035);
-    }
-
-    .photo-frame:focus-visible {
-      outline: 2px solid var(--starlight);
-      outline-offset: 3px;
-    }
-
-    /* 图 6 实拍：3/4 框 + object-position: 56% 10%，完整保住白帽、粉猫发夹、清晰面庞与蓝白领口 */
-    .ratio-portrait-high {
-      aspect-ratio: 3 / 4;
-    }
-
-    .ratio-portrait-high img {
-      object-position: 56% 10%;
-    }
-
-    .spotlight-copy {
-      padding: 4px 6px 6px;
-    }
-
-    .spotlight-tag {
-      display: inline-block;
-      padding: 3px 11px;
+    .hero-float-label {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: var(--blush-soft);
-      color: #A65A56;
-      font-size: 0.78rem;
-      margin-bottom: 12px;
+      background: rgba(52, 33, 42, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      pointer-events: none;
     }
 
-    .spotlight-copy h3 {
-      font-family: var(--serif);
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 10px;
-      letter-spacing: 0.03em;
-    }
-
-    .spotlight-copy p {
-      font-size: 0.95rem;
-      color: var(--ink-soft);
-      line-height: 1.85;
-      margin-bottom: 14px;
-    }
-
-    .spotlight-hint {
-      font-size: 0.82rem;
-      color: var(--ink-faint);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* 第二章 & 第三章：水彩手账双页与拼贴纸艺画廊 */
-    .spread-grid {
+    .hero-pair-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
     }
 
-    .film-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 12px 12px 18px;
-      box-shadow: var(--shadow-paper);
+    .hero-mini-frame {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FDEBF1;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 10px 24px rgba(190, 86, 126, 0.12);
+      aspect-ratio: 4 / 5;
+      cursor: zoom-in;
+      display: block;
+      width: 100%;
+      padding: 0;
+    }
+
+    .hero-mini-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 分区切换胶囊栏（全部 / 现实心动 · 真人 / 并肩游历 · 游戏） */
+    .filter-wrap {
+      margin-top: 24px;
       display: flex;
-      flex-direction: column;
-      gap: 13px;
-      min-width: 0;
+      justify-content: center;
+      scroll-margin-top: 64px;
+    }
+
+    .filter-bar {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
       max-width: 100%;
     }
 
-    .ratio-3-4 {
-      aspect-ratio: 3 / 4;
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 8px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    /* 轻微缩放 1.045，保持完整活页排版并温柔避开极右下角 3% 边缘印记 */
-    .crop-clean img {
-      transform: scale(1.045);
-      transform-origin: 45% 42%;
+    .tab-btn .tab-count {
+      font-size: 0.74rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(200, 90, 130, 0.12);
+      color: var(--rose);
     }
 
-    .crop-clean:hover img {
-      transform: scale(1.075);
+    .tab-btn.is-active {
+      background: linear-gradient(135deg, var(--rose-mid), var(--rose));
+      color: #FFFFFF;
+      box-shadow: var(--shadow-pill);
     }
 
-    .pos-sailor img {
-      object-position: 48% 38%;
+    .tab-btn.is-active .tab-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
     }
 
-    .pos-check img {
-      object-position: 48% 35%;
+    /* 双篇章区块 */
+    .chapter-section {
+      margin-top: 34px;
+      transition: opacity 0.25s ease;
     }
 
-    .pos-collage img {
-      object-position: 48% 42%;
+    .chapter-section.is-hidden {
+      display: none;
     }
 
-    .pos-duo img {
-      object-position: 50% 46%;
+    .chapter-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 0 4px 10px;
+      border-bottom: 1px solid var(--rose-line);
     }
 
-    .card-meta {
-      padding: 0 5px;
+    .chapter-title-group {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .card-title-row {
+    .chapter-kicker {
+      font-size: 0.76rem;
+      color: var(--rose);
+      letter-spacing: 0.08em;
+    }
+
+    .chapter-title {
+      font-family: var(--serif);
+      font-size: clamp(1.32rem, 4.5vw, 1.72rem);
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    .chapter-desc {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+
+    /* 真人区：首张双人视频通话专题卡 + 下方双列错落画廊 */
+    .feature-real-card {
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .feature-real-copy {
+      padding: 2px 4px 4px;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--rose-soft);
+      color: var(--rose);
+      margin-bottom: 8px;
+    }
+
+    .pill-tag-soft {
+      background: rgba(232, 180, 162, 0.24);
+      color: #A05D66;
+    }
+
+    .feature-real-copy h3 {
+      font-family: var(--serif);
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .feature-real-copy p {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.8;
+    }
+
+    /* 通用高清照片容器：绝不默认 scale 模糊 */
+    .photo-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #FCEBF1;
+      cursor: zoom-in;
+      text-align: left;
+    }
+
+    .photo-btn img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+      image-rendering: auto;
+    }
+
+    .photo-btn:focus-visible {
+      outline: 2px solid var(--rose);
+      outline-offset: 2px;
+    }
+
+    .ratio-3-4 { aspect-ratio: 3 / 4; }
+    .ratio-4-5 { aspect-ratio: 4 / 5; }
+    .ratio-16-9 { aspect-ratio: 16 / 9; }
+    .ratio-4-3 { aspect-ratio: 4 / 3; }
+
+    /* 精准防裁脸 object-position 映射表 */
+    .pos-videocall img { object-position: 50% 18%; }
+    .pos-sakura img { object-position: 54% 24%; }
+    .pos-eyes img { object-position: 50% 32%; }
+    .pos-cap img { object-position: 56% 10%; }
+    .pos-cats img { object-position: 36% 12%; }
+    .pos-sailor img { object-position: 50% 34%; }
+    .pos-collage img { object-position: 50% 42%; }
+    .pos-wc01 img { object-position: 50% 38%; }
+    .pos-wc02 img { object-position: 50% 35%; }
+
+    .pos-cottage img { object-position: 58% 56%; }
+    .pos-moonhf img { object-position: 51% 48%; }
+    .pos-fireworks img { object-position: 48% 64%; }
+    .pos-balloons img { object-position: 50% 48%; }
+    .pos-snowhug img { object-position: 54% 55%; }
+    .pos-beach img { object-position: 60% 60%; }
+    .pos-overalls img { object-position: 44% 52%; }
+    .pos-wall img { object-position: 44% 48%; }
+    .pos-duo img { object-position: 50% 46%; }
+
+    /* 真人画廊：手机端精致双列（清晰紧凑不冗长），桌面端三列 */
+    .real-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .polaroid-card {
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 8px 8px 12px;
+      box-shadow: var(--shadow-soft);
       display: flex;
-      align-items: baseline;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .card-meta {
+      padding: 0 3px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .card-row {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 6px;
     }
 
     .card-title {
       font-family: var(--serif);
-      font-size: 1.12rem;
+      font-size: 0.96rem;
       font-weight: 600;
       color: var(--ink);
-      letter-spacing: 0.03em;
+      line-height: 1.35;
     }
 
-    .card-stamp {
-      font-size: 0.75rem;
-      color: var(--starlight);
-      background: var(--starlight-soft);
-      padding: 2px 9px;
+    .mini-chip {
+      font-size: 0.68rem;
+      padding: 2px 7px;
       border-radius: 999px;
+      background: var(--rose-soft);
+      color: var(--rose);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .card-sub {
-      font-size: 0.88rem;
+    .card-desc {
+      font-size: 0.78rem;
       color: var(--ink-soft);
-      line-height: 1.65;
+      line-height: 1.55;
     }
 
-    /* 第四章：锁屏彩蛋微缩手机画框 */
-    .phone-showcase {
-      background: linear-gradient(135deg, rgba(255, 253, 249, 0.96), rgba(244, 240, 250, 0.82));
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 26px 20px;
-      box-shadow: var(--shadow-paper);
+    /* 游戏区：电影宽幅画廊（手机单列宽幅不缩不糊，桌面双列） */
+    .game-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
+      gap: 16px;
+    }
+
+    .cinema-card {
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 10px 10px 15px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .cinema-card .card-title {
+      font-size: 1.06rem;
+    }
+
+    .cinema-card .card-desc {
+      font-size: 0.85rem;
+    }
+
+    /* 游戏区末尾两张竖版衍生彩蛋（纸艺双人 + 玫瑰金锁屏手机画框） */
+    .game-extras {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .phone-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(253, 236, 245, 0.88));
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-items: center;
-      max-width: 100%;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
     }
 
     .phone-bezel {
-      width: min(236px, 72vw);
-      padding: 9px;
-      border-radius: 36px;
-      background: linear-gradient(145deg, #F5EFE6, #DFD6C9);
-      border: 1px solid rgba(120, 108, 96, 0.22);
-      box-shadow: 0 18px 40px rgba(38, 67, 125, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      width: min(210px, 62vw);
+      padding: 8px;
+      border-radius: 34px;
+      background: linear-gradient(145deg, #FCE7EE, #E7BCCB);
+      border: 1px solid rgba(200, 90, 130, 0.25);
+      box-shadow: 0 14px 32px rgba(200, 90, 130, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.9);
     }
 
     .phone-screen {
       aspect-ratio: 884 / 1916;
-      border-radius: 28px;
-      overflow: hidden;
-      background: #EAF2FF;
-    }
-
-    .phone-screen img {
-      object-position: 50% 50%;
-    }
-
-    .phone-copy {
-      max-width: 440px;
-      text-align: center;
-    }
-
-    .phone-copy h3 {
-      font-family: var(--serif);
-      font-size: 1.36rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-
-    .phone-copy p {
-      font-size: 0.94rem;
-      color: var(--ink-soft);
-      line-height: 1.85;
-      margin-bottom: 14px;
-    }
-
-    .phone-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      color: var(--starlight);
-      background: rgba(220, 231, 247, 0.65);
-      padding: 5px 13px;
-      border-radius: 999px;
-    }
-
-    /* 第五章：可拆开“写给你的小情书”火漆信封（全场唯一强交互亮点） */
-    .letter-stage {
-      background: linear-gradient(180deg, rgba(255, 253, 249, 0.92), rgba(247, 238, 227, 0.9));
-      border: 1px solid var(--line);
       border-radius: 26px;
-      padding: 32px 18px 34px;
-      box-shadow: var(--shadow-paper);
+    }
+
+    /* 写给你的小情书：樱花粉火漆信封 */
+    .letter-section {
+      margin-top: 46px;
+      scroll-margin-top: 64px;
+    }
+
+    .letter-stage {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 238, 244, 0.90));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: 30px 18px 34px;
+      box-shadow: var(--shadow-card);
       text-align: center;
-      position: relative;
-      overflow: hidden;
     }
 
     .envelope-wrap {
       max-width: 520px;
       margin: 22px auto 0;
-      position: relative;
     }
 
     .envelope-closed {
       position: relative;
       width: 100%;
-      max-width: 340px;
-      height: 214px;
+      max-width: 330px;
+      height: 206px;
       margin: 0 auto;
-      border-radius: 14px;
-      background: linear-gradient(180deg, #FBF5EA 0%, #F1E5D3 100%);
-      border: 1px solid #E1D1BC;
-      box-shadow: 0 16px 34px rgba(42, 38, 36, 0.1);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #FFF8FA 0%, #FCE6EE 100%);
+      border: 1px solid rgba(200, 90, 130, 0.24);
+      box-shadow: 0 16px 34px rgba(190, 86, 126, 0.14);
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      padding-bottom: 24px;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      padding-bottom: 22px;
       overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .envelope-closed:hover {
       transform: translateY(-3px);
-      box-shadow: 0 22px 42px rgba(38, 67, 125, 0.14);
+      box-shadow: 0 22px 40px rgba(200, 90, 130, 0.2);
     }
 
     .envelope-flap {
@@ -634,12 +712,10 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 118px;
-      background: linear-gradient(180deg, #F6ECDC 0%, #ECDCC6 100%);
+      height: 112px;
+      background: linear-gradient(180deg, #FFF1F5 0%, #F8D8E4 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-bottom: 1px solid rgba(190, 169, 142, 0.35);
-      transform-origin: top center;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      border-bottom: 1px solid rgba(200, 90, 130, 0.18);
     }
 
     .envelope-wrap.is-open .envelope-closed {
@@ -652,25 +728,21 @@
       width: 54px;
       height: 54px;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 30%, #E7A29D, #C76F6B 72%, #A6524F 100%);
-      box-shadow: 0 6px 16px rgba(166, 82, 79, 0.38), inset 0 2px 4px rgba(255, 240, 238, 0.45);
+      background: radial-gradient(circle at 32% 30%, #F39BB9, #CE5E88 70%, #A9426A 100%);
+      box-shadow: 0 6px 18px rgba(185, 68, 112, 0.38), inset 0 2px 4px rgba(255, 240, 246, 0.52);
       display: grid;
       place-items: center;
-      color: #FFF9F5;
+      color: #FFFFFF;
       font-size: 1.2rem;
-      margin-bottom: 14px;
-      transition: transform 0.25s ease;
-    }
-
-    .envelope-closed:hover .wax-seal {
-      transform: scale(1.07);
+      margin-bottom: 13px;
     }
 
     .envelope-label {
       position: relative;
       z-index: 2;
       font-family: var(--serif);
-      font-size: 0.96rem;
+      font-size: 0.98rem;
+      font-weight: 600;
       color: var(--ink);
       letter-spacing: 0.08em;
     }
@@ -680,10 +752,9 @@
       z-index: 2;
       font-size: 0.8rem;
       color: var(--ink-soft);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
-    /* 展开后的信纸 */
     .letter-sheet {
       display: none;
       text-align: left;
@@ -692,14 +763,14 @@
           to bottom,
           transparent 0px,
           transparent 33px,
-          rgba(222, 208, 190, 0.45) 34px
+          rgba(220, 154, 178, 0.24) 34px
         ),
-        #FFFDF8;
-      border: 1px solid #E6D8C5;
-      border-radius: 16px;
-      padding: 28px 22px 26px;
-      box-shadow: 0 18px 40px rgba(42, 38, 36, 0.09);
-      animation: letterSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        #FFFCFD;
+      border: 1px solid rgba(216, 112, 147, 0.22);
+      border-radius: 18px;
+      padding: 26px 20px 24px;
+      box-shadow: 0 18px 40px rgba(190, 86, 126, 0.12);
+      animation: letterSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .envelope-wrap.is-open .letter-sheet {
@@ -708,72 +779,45 @@
 
     .letter-salutation {
       font-family: var(--serif);
-      font-size: 1.15rem;
+      font-size: 1.14rem;
       font-weight: 600;
-      color: var(--starlight);
-      margin-bottom: 14px;
+      color: var(--rose);
+      margin-bottom: 12px;
     }
 
     .letter-body p {
       font-family: var(--serif);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--ink);
       line-height: 2.08;
       margin-bottom: 10px;
     }
 
     .letter-sign {
-      margin-top: 16px;
+      margin-top: 14px;
       text-align: right;
       font-family: var(--serif);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--ink-soft);
     }
 
     .letter-controls {
-      margin-top: 20px;
+      margin-top: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
     }
 
-    .btn-warm {
-      padding: 9px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(217, 139, 134, 0.48);
-      background: var(--blush-soft);
-      color: #9E4E4A;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .btn-warm:hover {
-      background: #F4D8D5;
-      transform: translateY(-1px);
-    }
-
-    .btn-subtle {
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink-soft);
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    /* 页脚与心动互动 */
+    /* 页脚与心动计数 */
     .footer {
-      margin-top: 52px;
+      margin-top: 44px;
       padding-top: 24px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--rose-line);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       text-align: center;
     }
 
@@ -781,29 +825,20 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 18px;
+      padding: 10px 20px;
       border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      box-shadow: 0 6px 18px rgba(42, 38, 36, 0.05);
+      background: var(--glass-strong);
+      border: 1px solid rgba(200, 90, 130, 0.24);
+      box-shadow: var(--shadow-soft);
       color: var(--ink);
       font-size: 0.88rem;
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.18s ease, border-color 0.2s ease;
     }
 
-    .heart-pill:active {
-      transform: scale(0.96);
-    }
-
-    .heart-pill:hover {
-      border-color: var(--blush);
-    }
-
-    .heart-icon {
-      color: var(--blush);
-      font-size: 1.05rem;
-    }
+    .heart-pill:active { transform: scale(0.96); }
+    .heart-pill:hover { border-color: var(--rose); }
+    .heart-icon { color: var(--rose); font-size: 1.05rem; }
 
     .footer-quote {
       font-family: var(--serif);
@@ -812,57 +847,88 @@
       letter-spacing: 0.06em;
     }
 
-    /* 点击屏幕漂浮的微光爱心 */
     .floating-spark {
       position: fixed;
       pointer-events: none;
       z-index: 60;
-      font-size: 16px;
-      color: var(--blush);
-      text-shadow: 0 2px 8px rgba(217, 139, 134, 0.35);
+      color: var(--rose-mid);
+      text-shadow: 0 2px 8px rgba(200, 90, 130, 0.35);
       animation: floatUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       user-select: none;
     }
 
-    /* 全屏高清灯箱（完整不裁切原图） */
+    /* 全屏高清灯箱（支持双指缩放、双击放大原图、左右滑切） */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(18, 22, 34, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(28, 16, 24, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: none;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 20px 16px 26px;
+      justify-content: space-between;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
     }
 
     .lightbox.is-open {
       display: flex;
-      animation: fadeIn 0.24s ease;
+      animation: fadeIn 0.22s ease;
     }
 
     .lightbox-bar {
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      color: rgba(255, 253, 248, 0.86);
-      font-size: 0.88rem;
-      margin-bottom: 12px;
+      gap: 10px;
+      color: rgba(255, 246, 250, 0.92);
+      font-size: 0.86rem;
+      z-index: 3;
+    }
+
+    .lb-left-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-cat-pill {
+      font-size: 0.74rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(223, 123, 159, 0.26);
+      border: 1px solid rgba(255, 210, 226, 0.32);
+      color: #FFE7F0;
+    }
+
+    .lb-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-tool-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      cursor: pointer;
     }
 
     .lb-close {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFDF8;
-      font-size: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 1.25rem;
       cursor: pointer;
       display: grid;
       place-items: center;
@@ -871,72 +937,76 @@
     .lightbox-stage {
       position: relative;
       width: 100%;
-      max-width: 960px;
+      max-width: 1020px;
       flex: 1;
       min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+      touch-action: none;
     }
 
     .lightbox-stage img {
       max-width: 100%;
-      max-height: 76vh;
+      max-height: 75vh;
       width: auto;
       height: auto;
       object-fit: contain;
-      border-radius: 12px;
+      border-radius: 10px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      transform-origin: center center;
+      transition: transform 0.18s ease-out;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     .lb-nav {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(20, 26, 42, 0.55);
-      color: #FFFDF8;
-      font-size: 1.25rem;
+      background: rgba(34, 18, 28, 0.56);
+      color: #FFFFFF;
+      font-size: 1.3rem;
       cursor: pointer;
       display: grid;
       place-items: center;
+      z-index: 3;
     }
 
     .lb-prev { left: 4px; }
     .lb-next { right: 4px; }
 
     .lightbox-caption {
-      margin-top: 14px;
+      width: 100%;
+      max-width: 640px;
       text-align: center;
-      color: #FFFDF8;
-      max-width: 620px;
+      color: #FFF8FA;
+      padding-top: 10px;
     }
 
     .lightbox-caption strong {
       display: block;
       font-family: var(--serif);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 600;
       letter-spacing: 0.04em;
     }
 
     .lightbox-caption span {
       display: block;
-      margin-top: 4px;
-      font-size: 0.86rem;
-      color: rgba(255, 250, 242, 0.78);
-    }
-
-    @keyframes heroReveal {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
+      margin-top: 3px;
+      font-size: 0.84rem;
+      color: rgba(255, 236, 244, 0.8);
     }
 
     @keyframes letterSlide {
-      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -950,57 +1020,63 @@
       to { opacity: 1; }
     }
 
-    /* 平板与桌面端精致双栏排版 */
+    /* 平板与桌面端升级双/三栏排版 */
     @media (min-width: 720px) {
       .page-shell {
-        padding: 26px 28px 92px;
+        padding: 24px 26px 90px;
       }
 
-      .hero-card {
-        min-height: 570px;
-        border-radius: 28px;
+      .hero-panel {
+        padding: 32px 32px 28px;
+        gap: 24px;
       }
 
-      .hero-photo {
-        object-position: 50% 48%;
+      .hero-showcase {
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        align-items: stretch;
+        gap: 16px;
       }
 
-      .hero-top {
-        padding: 42px 44px 0;
+      .hero-main-frame {
+        aspect-ratio: auto;
+        min-height: 310px;
       }
 
-      .hero-bottom {
-        padding: 0 44px 36px;
+      .hero-mini-frame {
+        aspect-ratio: 3 / 4;
       }
 
-      .spotlight-card {
-        grid-template-columns: minmax(280px, 420px) 1fr;
-        gap: 34px;
-        padding: 26px;
+      .feature-real-card {
+        grid-template-columns: minmax(240px, 340px) 1fr;
+        gap: 28px;
+        padding: 20px;
       }
 
-      .spread-grid {
+      .real-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .polaroid-card {
+        padding: 11px 11px 16px;
+      }
+
+      .game-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 26px;
+        gap: 20px;
       }
 
-      .phone-showcase {
-        grid-template-columns: auto 1fr;
-        padding: 34px 44px;
-        gap: 44px;
-        justify-items: start;
-      }
-
-      .phone-copy {
-        text-align: left;
+      .game-extras {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
       }
 
       .letter-stage {
-        padding: 44px 36px 46px;
+        padding: 42px 36px 44px;
       }
 
       .letter-sheet {
-        padding: 34px 38px 30px;
+        padding: 32px 36px 28px;
       }
     }
 
@@ -1014,210 +1090,379 @@
   </style>
 </head>
 <body>
-  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="sakura-canvas" aria-hidden="true"></canvas>
 
-  <main class="page-shell">
-    <header class="topbar">
+  <header class="sticky-header">
+    <div class="header-inner">
       <a class="brand" href="#top" aria-label="回到顶部">
-        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-bloom" aria-hidden="true"></span>
         <span>我们的故事</span>
       </a>
-      <nav class="top-nav" aria-label="页面导航">
-        <a href="#moments">相册</a>
-        <a href="#keepsake">彩蛋</a>
+      <nav class="header-nav" aria-label="页面导航">
+        <a href="#gallery-tabs" data-jump-tab="real">现实心动</a>
+        <a href="#gallery-tabs" data-jump-tab="game">并肩游历</a>
         <a href="#letter">小情书</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <!-- 首屏：星夜海边双人电影画幅（图 7） -->
-    <section id="top" class="hero-card" data-lightbox-index="0" role="region" aria-label="星夜封面">
-      <img
-        class="hero-photo"
-        src="./assets/hero-starlight.jpg"
-        alt="月下热气球之夜，两人在海边星空下并肩微笑"
-        width="1680"
-        height="945"
-        fetchpriority="high"
-      />
-      <div class="hero-scrim-top" aria-hidden="true"></div>
-      <div class="hero-scrim-bottom" aria-hidden="true"></div>
-
-      <div class="hero-top">
-        <div class="hero-kicker">Ours · 专属记忆手账</div>
+  <main id="top" class="page-shell">
+    <!-- 首屏：樱花粉毛玻璃封面 + 16:9 高清主图 & 双真人高清精选 -->
+    <section class="hero-panel" aria-label="封面精选">
+      <div class="hero-copy">
+        <div class="hero-badge">Ours · 樱花纪念手账</div>
         <h1 class="hero-title">与你一起的每个瞬间</h1>
-        <p class="hero-sub">把心动的碎片，折进同一页温柔的星光里。</p>
-      </div>
-
-      <div class="hero-bottom">
-        <p class="hero-caption-note">月下热气球之夜<br />捧着奶茶与棒棒糖并肩看海，晚风和星光都刚好</p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="#moments" onclick="event.stopPropagation()">翻开相册</a>
-          <button class="btn-ghost" type="button" data-open-index="0">看全图</button>
+        <p class="hero-sub">现实里隔着屏幕搞怪的心动，与游戏里并肩看过的粉色小屋和星海，全都原画收在这里。</p>
+        <div class="hero-cta-row">
+          <a class="btn-rose" href="#gallery-tabs" data-jump-tab="real">现实心动 · 真人</a>
+          <a class="btn-glass" href="#gallery-tabs" data-jump-tab="game">并肩游历 · 游戏</a>
         </div>
-      </div>
-    </section>
-
-    <!-- 第一章：最鲜活的一帧实拍（图 6） -->
-    <section id="moments" class="section-block" aria-labelledby="spotlight-heading">
-      <div class="section-head">
-        <h2 id="spotlight-heading" class="section-title">心动定格</h2>
-        <p class="section-desc">有些画面不需要滤镜，看一眼就会忍不住弯起嘴角。</p>
+        <a class="hero-letter-link" href="#letter">或者直接拆开写给你的小情书</a>
       </div>
 
-      <article class="spotlight-card">
-        <span class="tape-strip" aria-hidden="true"></span>
-        <button class="photo-frame ratio-portrait-high" type="button" data-open-index="1" aria-label="查看大图：晴空双马尾">
+      <div class="hero-showcase">
+        <button class="hero-main-frame" type="button" data-open-id="game-01" aria-label="查看高清原图：粉色小屋前">
           <img
-            src="./assets/portrait-sunny.jpg"
-            alt="戴着白色棒球帽和粉色猫咪发夹的清甜自拍"
-            width="809"
-            height="1600"
-            loading="eager"
+            src="./assets/game-01-pink-cottage.jpg?v=2"
+            alt="樱花粉小屋与蔷薇围栏前，两人穿晴蓝套装开心击掌"
+            width="2532"
+            height="1170"
+            fetchpriority="high"
           />
+          <span class="hero-float-label">并肩游历 · 粉色小屋前</span>
         </button>
 
-        <div class="spotlight-copy">
-          <span class="spotlight-tag">今日份偏爱</span>
-          <h3>晴空双马尾</h3>
-          <p>
-            奶油蓝白衣领配着帽檐边的小猫发夹，干净透亮得像晴天刚晒过太阳的云朵。每一次看到你认真又可爱的模样，都会觉得平常的日子被悄悄点亮了。
-          </p>
-          <span class="spotlight-hint">轻点任意照片，可全屏查看完整原图</span>
+        <div class="hero-pair-row">
+          <button class="hero-mini-frame pos-videocall" type="button" data-open-id="real-01" aria-label="查看高清原图：屏幕两端">
+            <img
+              src="./assets/real-01-videocall.jpg?v=2"
+              alt="两人视频通话同框，女生温柔近景与右上角男生俏皮吐舌"
+              width="1280"
+              height="2771"
+              fetchpriority="high"
+            />
+            <span class="hero-float-label">屏幕两端</span>
+          </button>
+
+          <button class="hero-mini-frame pos-sakura" type="button" data-open-id="real-02" aria-label="查看高清原图：粉樱双马尾">
+            <img
+              src="./assets/real-02-sakura-twintails.jpg?v=2"
+              alt="白蕾丝领与浅粉小兔背带裙的甜美自拍"
+              width="1280"
+              height="2449"
+              fetchpriority="high"
+            />
+            <span class="hero-float-label">粉樱双马尾</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 清晰分区切换胶囊栏 -->
+    <div id="gallery-tabs" class="filter-wrap">
+      <div class="filter-bar" role="tablist" aria-label="照片分区筛选">
+        <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="all">
+          <span>全部回忆</span><span class="tab-count">19</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="real">
+          <span>真人相册</span><span class="tab-count">9</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="game">
+          <span>游戏合照</span><span class="tab-count">10</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 第一大区：现实心动 · 真人（9 张：6 张纯真人实拍 + 3 张真人手绘拼贴） -->
+    <section id="sec-real" class="chapter-section" aria-labelledby="real-heading">
+      <div class="chapter-head">
+        <div class="chapter-title-group">
+          <span class="chapter-kicker">真实世界里的每一眼偏爱</span>
+          <h2 id="real-heading" class="chapter-title">现实心动 · 真人相册</h2>
+        </div>
+        <p class="chapter-desc">点任意一张可全屏查看无压缩原图，支持双指放大</p>
+      </div>
+
+      <!-- 置顶双人真实视频同框专题卡 -->
+      <article class="feature-real-card">
+        <button class="photo-btn ratio-3-4 pos-videocall" type="button" data-open-id="real-01" aria-label="查看大图：屏幕两端">
+          <img
+            src="./assets/real-01-videocall.jpg?v=2"
+            alt="情侣视频通话截图，两人在屏幕两端搞怪互动"
+            width="1280"
+            height="2771"
+            decoding="async"
+          />
+        </button>
+        <div class="feature-real-copy">
+          <span class="pill-tag">真人同框</span>
+          <h3>屏幕两端</h3>
+          <p>隔着镜头也要搞怪吐舌斗嘴，连普通的一通视频通话都被温柔的灯光烘得暖融融的。这一帧藏着我们最松弛、最真实的日常偏爱。</p>
         </div>
       </article>
-    </section>
 
-    <!-- 第二章：水彩手账双页（图 2 NO.01 + 图 1 NO.02） -->
-    <section class="section-block" aria-labelledby="journal-heading">
-      <div class="section-head">
-        <h2 id="journal-heading" class="section-title">纸页里的水彩手账</h2>
-        <p class="section-desc">两页刚晾干颜料的活页手账，一页明朗，一页温柔。</p>
-      </div>
-
-      <div class="spread-grid">
-        <article class="film-card">
-          <button class="photo-frame ratio-3-4 crop-clean pos-sailor" type="button" data-open-index="2" aria-label="查看大图：晴日水手领">
-            <img
-              src="./assets/journal-01-sailor.jpg"
-              alt="水彩活页手账插画，藏青水手领与比心手势"
-              width="1080"
-              height="1440"
-              decoding="async"
-            />
+      <!-- 其余 8 张真人竖版高清画廊（5 张纯实拍 + 3 张真人手绘拼贴） -->
+      <div class="real-grid">
+        <article class="polaroid-card">
+          <button class="photo-btn ratio-3-4 pos-sakura" type="button" data-open-id="real-02" aria-label="查看大图：粉樱双马尾">
+            <img src="./assets/real-02-sakura-twintails.jpg?v=2" alt="粉樱双马尾自拍" width="1280" height="2449" decoding="async" />
           </button>
           <div class="card-meta">
-            <div class="card-title-row">
-              <h3 class="card-title">晴日水手领</h3>
-              <span class="card-stamp">手账 NO.01</span>
+            <div class="card-row">
+              <h3 class="card-title">粉樱双马尾</h3>
+              <span class="mini-chip">实拍</span>
             </div>
-            <p class="card-sub">发间点缀细碎小花，抬手在脸颊边比出半份偏爱。</p>
+            <p class="card-desc">白纱蕾丝配桃粉珠链，连发梢都沾着轻甜气。</p>
           </div>
         </article>
 
-        <article class="film-card">
-          <button class="photo-frame ratio-3-4 crop-clean pos-check" type="button" data-open-index="3" aria-label="查看大图：格纹蝴蝶结">
-            <img
-              src="./assets/journal-02-check.jpg"
-              alt="水彩活页手账插画，格纹蝴蝶结与燕麦色针织衫"
-              width="1080"
-              height="1440"
-              decoding="async"
-            />
+        <article class="polaroid-card">
+          <button class="photo-btn ratio-3-4 pos-eyes" type="button" data-open-id="real-03" aria-label="查看大图：清澈眼眸">
+            <img src="./assets/real-03-clear-eyes.jpg?v=2" alt="白砖墙前正面近景自拍" width="1280" height="2436" decoding="async" />
           </button>
           <div class="card-meta">
-            <div class="card-title-row">
-              <h3 class="card-title">格纹蝴蝶结</h3>
-              <span class="card-stamp">手账 NO.02</span>
+            <div class="card-row">
+              <h3 class="card-title">清澈眼眸</h3>
+              <span class="mini-chip">实拍</span>
             </div>
-            <p class="card-sub">米白纸页间，藏着一帧安静又柔软的目光。</p>
+            <p class="card-desc">白砖墙前的近景定格，珊瑚珠串衬出温柔微光。</p>
           </div>
         </article>
-      </div>
-    </section>
 
-    <!-- 第三章：夜色拼贴与并肩小剧场（图 4 + 图 3） -->
-    <section class="section-block" aria-labelledby="duo-heading">
-      <div class="section-head">
-        <h2 id="duo-heading" class="section-title">深夜拼贴与并肩小剧场</h2>
-        <p class="section-desc">有俏皮眨眼的柔光夜晚，也有方寸木台上的并肩相伴。</p>
-      </div>
-
-      <div class="spread-grid">
-        <article class="film-card">
-          <button class="photo-frame ratio-3-4 crop-clean pos-collage" type="button" data-open-index="4" aria-label="查看大图：柔光夜色拼贴">
-            <img
-              src="./assets/collage-night.jpg"
-              alt="牛皮纸与钴蓝撕纸拼贴，俏皮眨眼比耶的柔光夜色"
-              width="1080"
-              height="1440"
-              decoding="async"
-            />
+        <article class="polaroid-card">
+          <button class="photo-btn ratio-3-4 pos-cap" type="button" data-open-id="real-04" aria-label="查看大图：晴空双马尾">
+            <img src="./assets/real-04-white-cap.jpg?v=2" alt="白鸭舌帽与粉色猫咪发夹自拍" width="1279" height="2530" decoding="async" />
           </button>
           <div class="card-meta">
-            <div class="card-title-row">
+            <div class="card-row">
+              <h3 class="card-title">晴空双马尾</h3>
+              <span class="mini-chip">实拍</span>
+            </div>
+            <p class="card-desc">奶油蓝白衣领配猫咪发夹，干净透亮的日常定格。</p>
+          </div>
+        </article>
+
+        <article class="polaroid-card">
+          <button class="photo-btn ratio-3-4 pos-cats" type="button" data-open-id="real-05" aria-label="查看大图：软枕与小猫">
+            <img src="./assets/real-05-cats-pillow.jpg?v=2" alt="居家软枕与两只小猫合影" width="1280" height="2448" decoding="async" />
+          </button>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3 class="card-title">软枕与小猫</h3>
+              <span class="mini-chip">实拍</span>
+            </div>
+            <p class="card-desc">银灰格纹间藏着午后慵懒，还有毛茸茸的陪伴。</p>
+          </div>
+        </article>
+
+        <article class="polaroid-card">
+          <button class="photo-btn ratio-3-4 pos-sailor" type="button" data-open-id="real-06" aria-label="查看大图：奶黄水手服">
+            <img src="./assets/real-06-sailor-outfit.jpg?v=2" alt="奶黄滚粉边水手服与浅粉百褶裙穿搭" width="1280" height="2363" decoding="async" />
+          </button>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3 class="card-title">奶黄水手服</h3>
+              <span class="mini-chip">实拍</span>
+            </div>
+            <p class="card-desc">淡粉波点领结与百褶裙摆，留住一点害羞俏皮。</p>
+          </div>
+        </article>
+
+        <article class="polaroid-card">
+          <button class="photo-btn ratio-3-4 pos-collage" type="button" data-open-id="real-07" aria-label="查看大图：柔光夜色拼贴">
+            <img src="./assets/real-07-night-collage.jpg?v=2" alt="猫耳眨眼自拍与手账拼贴" width="1152" height="1536" decoding="async" />
+          </button>
+          <div class="card-meta">
+            <div class="card-row">
               <h3 class="card-title">柔光夜色拼贴</h3>
-              <span class="card-stamp">柔光剪贴</span>
+              <span class="mini-chip pill-tag-soft">拼贴</span>
             </div>
-            <p class="card-sub">牛皮纸与钴蓝碎片间，定格俏皮眨眼的晚间小开心。</p>
+            <p class="card-desc">牛皮纸与钴蓝碎片间，定格俏皮眨眼的夜晚。</p>
           </div>
         </article>
 
-        <article class="film-card">
-          <button class="photo-frame ratio-3-4 crop-clean pos-duo" type="button" data-open-index="5" aria-label="查看大图：红衣并肩小剧场">
-            <img
-              src="./assets/duo-miniature.jpg"
-              alt="温馨手作纸艺小舞台，两个红衣小人偶并肩站立"
-              width="1080"
-              height="1440"
-              decoding="async"
-            />
+        <article class="polaroid-card">
+          <button class="photo-btn ratio-3-4 pos-wc01" type="button" data-open-id="real-08" aria-label="查看大图：晴日水手领">
+            <img src="./assets/real-08-watercolor-01.jpg?v=2" alt="水彩活页手账 NO.01" width="1152" height="1536" decoding="async" />
           </button>
           <div class="card-meta">
-            <div class="card-title-row">
-              <h3 class="card-title">红衣并肩小剧场</h3>
-              <span class="card-stamp">双人手作</span>
+            <div class="card-row">
+              <h3 class="card-title">晴日水手领</h3>
+              <span class="mini-chip pill-tag-soft">手绘</span>
             </div>
-            <p class="card-sub">方寸木台与天蓝小窗下，把并肩站立收成童话一角。</p>
+            <p class="card-desc">发间点缀细碎小花，抬手比出半份偏爱。</p>
+          </div>
+        </article>
+
+        <article class="polaroid-card">
+          <button class="photo-btn ratio-3-4 pos-wc02" type="button" data-open-id="real-09" aria-label="查看大图：格纹蝴蝶结">
+            <img src="./assets/real-09-watercolor-02.jpg?v=2" alt="水彩活页手账 NO.02" width="1152" height="1536" decoding="async" />
+          </button>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3 class="card-title">格纹蝴蝶结</h3>
+              <span class="mini-chip pill-tag-soft">手绘</span>
+            </div>
+            <p class="card-desc">米白纸页间，藏着一帧安静柔和的目光。</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 第四章：手机锁屏糖果彩蛋（图 5） -->
-    <section id="keepsake" class="section-block" aria-labelledby="keepsake-heading">
-      <div class="section-head">
-        <h2 id="keepsake-heading" class="section-title">点亮屏幕的小彩蛋</h2>
-        <p class="section-desc">把最喜欢的糖果色梦境，装进每次抬手就能看见的地方。</p>
+    <!-- 第二大区：并肩游历 · 游戏（10 张：8 张同款 3D 双人宽幅合照 + 2 张纸艺/锁屏彩蛋） -->
+    <section id="sec-game" class="chapter-section" aria-labelledby="game-heading">
+      <div class="chapter-head">
+        <div class="chapter-title-group">
+          <span class="chapter-kicker">虚拟世界里并肩走过的每一处风景</span>
+          <h2 id="game-heading" class="chapter-title">并肩游历 · 游戏合照</h2>
+        </div>
+        <p class="chapter-desc">宽幅原比例高清呈现，点击可全屏沉浸翻阅</p>
       </div>
 
-      <div class="phone-showcase">
-        <div class="phone-bezel">
-          <button class="photo-frame phone-screen" type="button" data-open-index="6" aria-label="查看大图：琉璃糖果梦境">
-            <img
-              src="./assets/lockscreen-dream.jpg"
-              alt="梦幻糖果色锁屏壁纸，蓝紫与蜜桃粉交织的奇幻一隅"
-              width="692"
-              height="1500"
-              decoding="async"
-            />
+      <div class="game-grid">
+        <article class="cinema-card">
+          <button class="photo-btn ratio-16-9 pos-cottage" type="button" data-open-id="game-01" aria-label="查看大图：粉色小屋前">
+            <img src="./assets/game-01-pink-cottage.jpg?v=2" alt="樱花粉小屋与蔷薇栏杆前双人击掌" width="2532" height="1170" decoding="async" />
           </button>
-        </div>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3 class="card-title">粉色小屋前</h3>
+              <span class="mini-chip">游戏双人</span>
+            </div>
+            <p class="card-desc">蔷薇栏杆与水族箱旁，笑着击掌定格晴朗时光。</p>
+          </div>
+        </article>
 
-        <div class="phone-copy">
-          <h3>琉璃糖果梦境</h3>
-          <p>
-            蓝紫、婴儿蓝与蜜桃粉交织出的轻盈一隅，像把所有没说出口的少女心事和甜味都装进了发光的小玻璃球里。点一下屏幕，就能放大看看完整壁纸。
-          </p>
-          <span class="phone-chip">轻点手机画面可全屏浏览</span>
-        </div>
+        <article class="cinema-card">
+          <button class="photo-btn ratio-16-9 pos-moonhf" type="button" data-open-id="game-02" aria-label="查看大图：海畔击掌">
+            <img src="./assets/game-02-moon-highfive.jpg?v=2" alt="鱼灯与观月亭前双人击掌" width="2352" height="1324" decoding="async" />
+          </button>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3 class="card-title">海畔击掌</h3>
+              <span class="mini-chip">游戏双人</span>
+            </div>
+            <p class="card-desc">鱼灯与金月作伴，换上同色晴蓝衫并肩欢呼。</p>
+          </div>
+        </article>
+
+        <article class="cinema-card">
+          <button class="photo-btn ratio-16-9 pos-fireworks" type="button" data-open-id="game-03" aria-label="查看大图：兔耳烟火夜">
+            <img src="./assets/game-03-bunny-fireworks.jpg?v=2" alt="满天小兔与樱花烟火下双人仰望" width="1176" height="662" decoding="async" />
+          </button>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3 class="card-title">兔耳烟火夜</h3>
+              <span class="mini-chip">游戏双人</span>
+            </div>
+            <p class="card-desc">满天樱花与小兔烟火绽开，眼底盛满同一片星光。</p>
+          </div>
+        </article>
+
+        <article class="cinema-card">
+          <button class="photo-btn ratio-16-9 pos-balloons" type="button" data-open-id="game-04" aria-label="查看大图：月下热气球之夜">
+            <img src="./assets/game-04-starlight-balloons.jpg?v=2" alt="星空海边热气球前喝奶茶吃棒棒糖" width="1763" height="992" decoding="async" />
+          </button>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3 class="card-title">月下热气球之夜</h3>
+              <span class="mini-chip">游戏双人</span>
+            </div>
+            <p class="card-desc">捧着奶茶与棒棒糖并肩看海，晚风和星光都刚好。</p>
+          </div>
+        </article>
+
+        <article class="cinema-card">
+          <button class="photo-btn ratio-16-9 pos-snowhug" type="button" data-open-id="game-05" aria-label="查看大图：月下樱雪拥">
+            <img src="./assets/game-05-cherry-snow-hug.jpg?v=2" alt="半月与飘落粉雪下双人高台相拥" width="1373" height="772" decoding="async" />
+          </button>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3 class="card-title">月下樱雪拥</h3>
+              <span class="mini-chip">游戏双人</span>
+            </div>
+            <p class="card-desc">半月高悬、粉雪轻落，高台相拥的一刻万籁俱寂。</p>
+          </div>
+        </article>
+
+        <article class="cinema-card">
+          <button class="photo-btn ratio-4-3 pos-beach" type="button" data-open-id="game-06" aria-label="查看大图：月海流星夜">
+            <img src="./assets/game-06-moon-beach.jpg?v=2" alt="满月与流星落进蓝海，沙滩并肩依偎" width="1708" height="962" decoding="async" />
+          </button>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3 class="card-title">月海流星夜</h3>
+              <span class="mini-chip">游戏双人</span>
+            </div>
+            <p class="card-desc">满月与流星落进蓝海，我们在沙滩边悄悄靠得很近。</p>
+          </div>
+        </article>
+
+        <article class="cinema-card">
+          <button class="photo-btn ratio-16-9 pos-overalls" type="button" data-open-id="game-07" aria-label="查看大图：背带裤牵手">
+            <img src="./assets/game-07-overalls-hands.jpg?v=2" alt="粉石墙与奶白敞篷车前双人穿背带裤牵手" width="1176" height="662" decoding="async" />
+          </button>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3 class="card-title">背带裤牵手</h3>
+              <span class="mini-chip">游戏双人</span>
+            </div>
+            <p class="card-desc">粉石墙与奶白敞篷车前，牵起手一起望向镜头。</p>
+          </div>
+        </article>
+
+        <article class="cinema-card">
+          <button class="photo-btn ratio-4-3 pos-wall" type="button" data-open-id="game-08" aria-label="查看大图：墙上的合照">
+            <img src="./assets/game-08-photo-wall.jpg?v=2" alt="挂满合照的相片墙前两人背影驻足" width="2532" height="1170" decoding="async" />
+          </button>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3 class="card-title">墙上的合照</h3>
+              <span class="mini-chip">照片墙</span>
+            </div>
+            <p class="card-desc">把并肩走过的风景挂满整面墙，阳光斜斜落在脚边。</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- 游戏区衍生两张竖版小彩蛋 -->
+      <div class="game-extras">
+        <article class="cinema-card">
+          <button class="photo-btn ratio-3-4 pos-duo" type="button" data-open-id="game-09" aria-label="查看大图：红衣并肩小剧场">
+            <img src="./assets/game-09-festive-duo.jpg?v=2" alt="手作木台红衣双人纸艺小人偶" width="1152" height="1536" decoding="async" />
+          </button>
+          <div class="card-meta">
+            <div class="card-row">
+              <h3 class="card-title">红衣并肩小剧场</h3>
+              <span class="mini-chip pill-tag-soft">纸艺彩蛋</span>
+            </div>
+            <p class="card-desc">方寸木台与蓝窗之下，把并肩站立收成温柔童话。</p>
+          </div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-bezel">
+            <button class="photo-btn phone-screen" type="button" data-open-id="game-10" aria-label="查看大图：琉璃糖果梦境">
+              <img src="./assets/game-10-candy-lockscreen.jpg?v=2" alt="梦幻蓝紫蜜桃粉锁屏壁纸" width="884" height="1916" decoding="async" />
+            </button>
+          </div>
+          <div class="card-meta" style="align-items: center;">
+            <div class="card-row">
+              <h3 class="card-title">琉璃糖果梦境</h3>
+              <span class="mini-chip pill-tag-soft">锁屏彩蛋</span>
+            </div>
+            <p class="card-desc" style="max-width: 30ch;">点亮屏幕的一瞬，蓝紫与蜜桃粉的糖果色梦境也在发光。</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- 第五章：可展开“写给你的小情书”火漆信封 -->
-    <section id="letter" class="section-block" aria-labelledby="letter-heading">
+    <!-- 写给你的小情书：樱花粉火漆信封 -->
+    <section id="letter" class="letter-section" aria-labelledby="letter-heading">
       <div class="letter-stage">
-        <h2 id="letter-heading" class="section-title">写给你的小情书</h2>
-        <p class="section-desc" style="margin: 6px auto 0;">封口还温热着，点一下火漆印章拆开看看。</p>
+        <span class="chapter-kicker">封口还温热着</span>
+        <h2 id="letter-heading" class="chapter-title" style="margin-top: 4px;">写给你的小情书</h2>
+        <p class="chapter-desc" style="margin-top: 6px;">点一下玫瑰火漆印章，拆开收进信封里的话。</p>
 
         <div id="envelope-wrap" class="envelope-wrap">
           <button
@@ -1236,15 +1481,15 @@
           <article id="letter-sheet" class="letter-sheet" aria-live="polite">
             <div class="letter-salutation">亲爱的你：</div>
             <div class="letter-body">
-              <p>想把这些喜欢你的瞬间好好收起来，于是做了这间只属于我们的小小线上画廊。</p>
-              <p>无论是晴天里干干净净的笑容、水彩手账里安静柔和的侧影，还是星空下并肩喝着奶茶看海的夜晚，只要和你在一起，琐碎的日常就会自然生出光来。</p>
-              <p>往后的每一页都留白给你，我们慢慢添照片、慢慢写故事，把更多普通的日子过成值得反复翻看的纪念。</p>
+              <p>想把关于你的每一个可爱瞬间都好好收进这间小小的樱花粉画廊里，让每一次点开都能重新心动一遍。</p>
+              <p>无论是视频里隔着屏幕搞怪逗乐的松弛日常、镜头里干干净净的笑容，还是我们在粉色小屋前击掌、在兔耳烟火和樱雪月夜下并肩相拥的每一帧，只要身边是你，现实和游戏世界都会一起发光。</p>
+              <p>往后的页码还很长，我们继续慢慢拍照、慢慢一起看风景，把更多普通的日子写成只属于我们的纪念。</p>
             </div>
             <div class="letter-sign">一直站在你身边的我</div>
 
             <div class="letter-controls">
-              <button id="send-love-btn" class="btn-warm" type="button">送出一颗心动 ♥</button>
-              <button id="close-letter-btn" class="btn-subtle" type="button">轻轻合上信封</button>
+              <button id="send-love-btn" class="btn-rose" type="button">送出一颗心动 ♥</button>
+              <button id="close-letter-btn" class="btn-glass" type="button">轻轻合上信封</button>
             </div>
           </article>
         </div>
@@ -1262,14 +1507,20 @@
     </footer>
   </main>
 
-  <!-- 全屏高清灯箱 -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="全屏照片查看器">
+  <!-- 全屏高清灯箱（支持双指缩放 / 1x-2x 切换 / 左右滑动） -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="高清原图查看器">
     <div class="lightbox-bar">
-      <span id="lb-counter">1 / 7</span>
-      <button id="lb-close" class="lb-close" type="button" aria-label="关闭大图">×</button>
+      <div class="lb-left-meta">
+        <span id="lb-counter">1 / 19</span>
+        <span id="lb-cat" class="lb-cat-pill">现实心动</span>
+      </div>
+      <div class="lb-tools">
+        <button id="lb-zoom" class="lb-tool-btn" type="button">放大 2×</button>
+        <button id="lb-close" class="lb-close" type="button" aria-label="关闭大图">×</button>
+      </div>
     </div>
 
-    <div class="lightbox-stage">
+    <div id="lb-stage" class="lightbox-stage">
       <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="上一张">‹</button>
       <img id="lb-img" src="" alt="" />
       <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="下一张">›</button>
@@ -1284,54 +1535,40 @@
   <script>
     (function () {
       const PHOTOS = [
-        {
-          src: "./assets/hero-starlight.jpg",
-          title: "月下热气球之夜",
-          desc: "捧着奶茶与棒棒糖并肩看海，晚风和星光都刚好。"
-        },
-        {
-          src: "./assets/portrait-sunny.jpg",
-          title: "晴空双马尾",
-          desc: "奶油蓝白衣领配粉色猫咪发夹，干净透亮的日常定格。"
-        },
-        {
-          src: "./assets/journal-01-sailor.jpg",
-          title: "晴日水手领 · NO.01",
-          desc: "发间点缀细碎小花，抬手在脸颊边比出半份偏爱。"
-        },
-        {
-          src: "./assets/journal-02-check.jpg",
-          title: "格纹蝴蝶结 · NO.02",
-          desc: "米白纸页间，藏着一帧安静又柔软的目光。"
-        },
-        {
-          src: "./assets/collage-night.jpg",
-          title: "柔光夜色拼贴",
-          desc: "牛皮纸与钴蓝碎片间，定格俏皮眨眼的晚间小开心。"
-        },
-        {
-          src: "./assets/duo-miniature.jpg",
-          title: "红衣并肩小剧场",
-          desc: "方寸木台与天蓝小窗下，把并肩站立收成童话一角。"
-        },
-        {
-          src: "./assets/lockscreen-dream.jpg",
-          title: "琉璃糖果梦境",
-          desc: "蓝紫与蜜桃粉交织的奇幻一隅，藏着柔软少女心事。"
-        }
+        // 现实心动 · 真人 (9)
+        { id: "real-01", cat: "real", catLabel: "现实心动 · 真人", src: "./assets/real-01-videocall.jpg?v=2", title: "屏幕两端", desc: "隔着镜头也要搞怪斗嘴，连通话瞬间都透着偏爱。" },
+        { id: "real-02", cat: "real", catLabel: "现实心动 · 真人", src: "./assets/real-02-sakura-twintails.jpg?v=2", title: "粉樱双马尾", desc: "白纱蕾丝配桃粉珠链，连发梢都沾着轻甜气。" },
+        { id: "real-03", cat: "real", catLabel: "现实心动 · 真人", src: "./assets/real-03-clear-eyes.jpg?v=2", title: "清澈眼眸", desc: "白砖墙前的近景定格，珊瑚珠串衬出温柔微光。" },
+        { id: "real-04", cat: "real", catLabel: "现实心动 · 真人", src: "./assets/real-04-white-cap.jpg?v=2", title: "晴空双马尾", desc: "奶油蓝白衣领配粉色猫咪发夹，干净透亮的日常定格。" },
+        { id: "real-05", cat: "real", catLabel: "现实心动 · 真人", src: "./assets/real-05-cats-pillow.jpg?v=2", title: "软枕与小猫", desc: "银灰格纹间藏着午后慵懒，身旁还有毛茸茸的陪伴。" },
+        { id: "real-06", cat: "real", catLabel: "现实心动 · 真人", src: "./assets/real-06-sailor-outfit.jpg?v=2", title: "奶黄水手服", desc: "淡粉波点领结与百褶裙摆，留住一点害羞的俏皮。" },
+        { id: "real-07", cat: "real", catLabel: "现实心动 · 拼贴", src: "./assets/real-07-night-collage.jpg?v=2", title: "柔光夜色拼贴", desc: "牛皮纸与钴蓝碎片间，定格俏皮眨眼的夜晚。" },
+        { id: "real-08", cat: "real", catLabel: "现实心动 · 手绘", src: "./assets/real-08-watercolor-01.jpg?v=2", title: "晴日水手领 · NO.01", desc: "发间点缀细碎小花，抬手在脸颊边比出半份偏爱。" },
+        { id: "real-09", cat: "real", catLabel: "现实心动 · 手绘", src: "./assets/real-09-watercolor-02.jpg?v=2", title: "格纹蝴蝶结 · NO.02", desc: "米白纸页间，藏着一帧安静又柔软的目光。" },
+        // 并肩游历 · 游戏 (10)
+        { id: "game-01", cat: "game", catLabel: "并肩游历 · 游戏", src: "./assets/game-01-pink-cottage.jpg?v=2", title: "粉色小屋前", desc: "蔷薇栏杆与水族箱旁，笑着击掌定格晴朗时光。" },
+        { id: "game-02", cat: "game", catLabel: "并肩游历 · 游戏", src: "./assets/game-02-moon-highfive.jpg?v=2", title: "海畔击掌", desc: "鱼灯与金月作伴，换上同色晴蓝衫并肩欢呼。" },
+        { id: "game-03", cat: "game", catLabel: "并肩游历 · 游戏", src: "./assets/game-03-bunny-fireworks.jpg?v=2", title: "兔耳烟火夜", desc: "满天樱花与小兔烟火绽开，眼底盛满同一片星光。" },
+        { id: "game-04", cat: "game", catLabel: "并肩游历 · 游戏", src: "./assets/game-04-starlight-balloons.jpg?v=2", title: "月下热气球之夜", desc: "捧着奶茶与棒棒糖并肩看海，晚风和星光都刚好。" },
+        { id: "game-05", cat: "game", catLabel: "并肩游历 · 游戏", src: "./assets/game-05-cherry-snow-hug.jpg?v=2", title: "月下樱雪拥", desc: "半月高悬、粉雪轻落，高台相拥的一刻万籁俱寂。" },
+        { id: "game-06", cat: "game", catLabel: "并肩游历 · 游戏", src: "./assets/game-06-moon-beach.jpg?v=2", title: "月海流星夜", desc: "满月与流星落进蓝海，我们在沙滩边悄悄靠得很近。" },
+        { id: "game-07", cat: "game", catLabel: "并肩游历 · 游戏", src: "./assets/game-07-overalls-hands.jpg?v=2", title: "背带裤牵手", desc: "粉石墙与奶白敞篷车前，牵起手一起望向镜头。" },
+        { id: "game-08", cat: "game", catLabel: "并肩游历 · 游戏", src: "./assets/game-08-photo-wall.jpg?v=2", title: "墙上的合照", desc: "把并肩走过的风景挂满整面墙，阳光斜斜落在脚边。" },
+        { id: "game-09", cat: "game", catLabel: "并肩游历 · 彩蛋", src: "./assets/game-09-festive-duo.jpg?v=2", title: "红衣并肩小剧场", desc: "方寸木台与蓝窗之下，把并肩站立收成温柔童话。" },
+        { id: "game-10", cat: "game", catLabel: "并肩游历 · 锁屏", src: "./assets/game-10-candy-lockscreen.jpg?v=2", title: "琉璃糖果梦境", desc: "蓝紫与蜜桃粉交织的奇幻一隅，藏着柔软少女心事。" }
       ];
 
-      /* 1. 轻盈浮动光斑画布（自动尊重减少动画偏好） */
-      const canvas = document.getElementById("ambient-canvas");
+      /* 1. 飘落樱花花瓣画布 */
+      const canvas = document.getElementById("sakura-canvas");
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (canvas && canvas.getContext && !reduceMotion) {
         const ctx = canvas.getContext("2d");
         let w = 0, h = 0;
-        const dots = [];
+        const petals = [];
         const colors = [
-          "rgba(229, 185, 124, 0.28)",
-          "rgba(217, 139, 134, 0.24)",
-          "rgba(184, 212, 238, 0.30)"
+          "rgba(248, 180, 204, 0.50)",
+          "rgba(255, 214, 228, 0.62)",
+          "rgba(235, 148, 178, 0.36)"
         ];
 
         function resize() {
@@ -1346,80 +1583,143 @@
         resize();
         window.addEventListener("resize", resize, { passive: true });
 
-        const count = w < 640 ? 16 : 26;
+        const count = w < 640 ? 15 : 24;
         for (let i = 0; i < count; i++) {
-          dots.push({
+          petals.push({
             x: Math.random() * w,
             y: Math.random() * h,
-            r: 2.2 + Math.random() * 5.2,
-            vx: (Math.random() - 0.5) * 0.16,
-            vy: -0.12 - Math.random() * 0.2,
-            phase: Math.random() * Math.PI * 2,
+            size: 5 + Math.random() * 6,
+            vx: 0.18 + Math.random() * 0.28,
+            vy: 0.35 + Math.random() * 0.48,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.02,
+            sway: Math.random() * Math.PI * 2,
             color: colors[i % colors.length]
           });
         }
 
+        function drawPetal(p) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.bezierCurveTo(p.size * 0.9, -p.size * 0.45, p.size * 0.85, p.size * 0.7, 0, p.size);
+          ctx.bezierCurveTo(-p.size * 0.85, p.size * 0.7, -p.size * 0.9, -p.size * 0.45, 0, -p.size);
+          ctx.fill();
+          ctx.restore();
+        }
+
         function tick() {
           ctx.clearRect(0, 0, w, h);
-          for (const d of dots) {
-            d.x += d.vx + Math.sin(d.phase) * 0.08;
-            d.y += d.vy;
-            d.phase += 0.012;
-            if (d.y < -12) {
-              d.y = h + 12;
-              d.x = Math.random() * w;
+          for (const p of petals) {
+            p.sway += 0.018;
+            p.x += p.vx + Math.sin(p.sway) * 0.32;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (p.y > h + 18) {
+              p.y = -18;
+              p.x = Math.random() * w;
             }
-            if (d.x < -12) d.x = w + 12;
-            if (d.x > w + 12) d.x = -12;
-            ctx.beginPath();
-            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-            ctx.fillStyle = d.color;
-            ctx.fill();
+            if (p.x > w + 18) p.x = -18;
+            drawPetal(p);
           }
           requestAnimationFrame(tick);
         }
         requestAnimationFrame(tick);
       }
 
-      /* 2. 轻点微光爱心特效 */
-      const SPARKS = ["♥", "✦", "♡"];
+      /* 2. 真人 / 游戏分区切换 */
+      let activeTab = "all";
+      const secReal = document.getElementById("sec-real");
+      const secGame = document.getElementById("sec-game");
+      const tabBtns = document.querySelectorAll("[data-tab]");
+
+      function setTab(tab) {
+        activeTab = tab;
+        tabBtns.forEach(function (b) {
+          const on = b.getAttribute("data-tab") === tab;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        secReal.classList.toggle("is-hidden", tab === "game");
+        secGame.classList.toggle("is-hidden", tab === "real");
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      document.querySelectorAll("[data-jump-tab]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setTab(link.getAttribute("data-jump-tab"));
+        });
+      });
+
+      /* 3. 轻点飘落玫瑰爱心 */
+      const SPARKS = ["♥", "✿", "♡"];
       function spawnSpark(x, y, burst) {
         if (reduceMotion) return;
-        const n = burst ? 6 : 1;
+        const n = burst ? 7 : 1;
         for (let i = 0; i < n; i++) {
           const el = document.createElement("span");
           el.className = "floating-spark";
           el.textContent = SPARKS[Math.floor(Math.random() * SPARKS.length)];
-          const dx = burst ? (Math.random() - 0.5) * 90 : (Math.random() - 0.5) * 16;
-          const dy = burst ? (Math.random() - 0.5) * 32 : 0;
+          const dx = burst ? (Math.random() - 0.5) * 96 : (Math.random() - 0.5) * 14;
+          const dy = burst ? (Math.random() - 0.5) * 34 : 0;
           el.style.left = (x + dx) + "px";
           el.style.top = (y + dy) + "px";
           el.style.fontSize = (13 + Math.random() * 8) + "px";
-          el.style.color = i % 2 === 0 ? "#D98B86" : "#E5B97C";
+          el.style.color = i % 2 === 0 ? "#D87093" : "#F2A7C3";
           document.body.appendChild(el);
           setTimeout(function () { el.remove(); }, 1060);
         }
       }
 
-      /* 3. 全屏高清灯箱 */
+      /* 4. 高清全屏灯箱（支持双指缩放、按钮 2x 放大与左右滑动） */
       const lightbox = document.getElementById("lightbox");
+      const lbStage = document.getElementById("lb-stage");
       const lbImg = document.getElementById("lb-img");
       const lbTitle = document.getElementById("lb-title");
       const lbDesc = document.getElementById("lb-desc");
       const lbCounter = document.getElementById("lb-counter");
+      const lbCat = document.getElementById("lb-cat");
+      const lbZoomBtn = document.getElementById("lb-zoom");
+
+      let activeList = PHOTOS;
       let activeIdx = 0;
+      let zoomScale = 1;
+
+      function applyZoom(scale) {
+        zoomScale = Math.max(1, Math.min(3, scale));
+        lbImg.style.transform = "scale(" + zoomScale.toFixed(2) + ")";
+        lbZoomBtn.textContent = zoomScale > 1.05 ? "还原 1×" : "放大 2×";
+      }
 
       function renderLightbox(idx) {
-        activeIdx = (idx + PHOTOS.length) % PHOTOS.length;
-        const item = PHOTOS[activeIdx];
+        activeIdx = (idx + activeList.length) % activeList.length;
+        const item = activeList[activeIdx];
+        applyZoom(1);
         lbImg.src = item.src;
         lbImg.alt = item.title;
         lbTitle.textContent = item.title;
         lbDesc.textContent = item.desc;
-        lbCounter.textContent = (activeIdx + 1) + " / " + PHOTOS.length;
+        lbCat.textContent = item.catLabel;
+        lbCounter.textContent = (activeIdx + 1) + " / " + activeList.length;
       }
 
-      function openLightbox(idx) {
+      function openById(photoId) {
+        activeList = activeTab === "all"
+          ? PHOTOS
+          : PHOTOS.filter(function (p) { return p.cat === activeTab; });
+        let idx = activeList.findIndex(function (p) { return p.id === photoId; });
+        if (idx < 0) {
+          activeList = PHOTOS;
+          idx = Math.max(0, PHOTOS.findIndex(function (p) { return p.id === photoId; }));
+        }
         renderLightbox(idx);
         lightbox.classList.add("is-open");
         document.body.style.overflow = "hidden";
@@ -1428,23 +1728,24 @@
       function closeLightbox() {
         lightbox.classList.remove("is-open");
         document.body.style.overflow = "";
+        applyZoom(1);
       }
 
-      document.querySelectorAll("[data-open-index]").forEach(function (btn) {
-        btn.addEventListener("click", function (e) {
-          e.stopPropagation();
-          openLightbox(Number(btn.getAttribute("data-open-index")) || 0);
+      document.querySelectorAll("[data-open-id]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openById(btn.getAttribute("data-open-id"));
         });
       });
 
-      const heroCard = document.querySelector("[data-lightbox-index]");
-      if (heroCard) {
-        heroCard.addEventListener("click", function () {
-          openLightbox(0);
-        });
-      }
-
       document.getElementById("lb-close").addEventListener("click", closeLightbox);
+      lbZoomBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        applyZoom(zoomScale > 1.05 ? 1 : 2);
+      });
+      lbImg.addEventListener("dblclick", function (e) {
+        e.stopPropagation();
+        applyZoom(zoomScale > 1.05 ? 1 : 2);
+      });
       document.getElementById("lb-prev").addEventListener("click", function (e) {
         e.stopPropagation();
         renderLightbox(activeIdx - 1);
@@ -1454,7 +1755,7 @@
         renderLightbox(activeIdx + 1);
       });
       lightbox.addEventListener("click", function (e) {
-        if (e.target === lightbox) closeLightbox();
+        if (e.target === lightbox || e.target === lbStage) closeLightbox();
       });
 
       window.addEventListener("keydown", function (e) {
@@ -1464,19 +1765,47 @@
         if (e.key === "ArrowRight") renderLightbox(activeIdx + 1);
       });
 
-      // 移动端左右滑切图
+      // 双指缩放 + 单指左右滑动切图
       let touchStartX = 0;
-      lightbox.addEventListener("touchstart", function (e) {
-        touchStartX = e.changedTouches[0].clientX;
-      }, { passive: true });
-      lightbox.addEventListener("touchend", function (e) {
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        if (Math.abs(dx) > 42) {
-          renderLightbox(dx > 0 ? activeIdx - 1 : activeIdx + 1);
+      let pinchStartDist = 0;
+      let pinchStartScale = 1;
+
+      function touchDist(t) {
+        const dx = t[0].clientX - t[1].clientX;
+        const dy = t[0].clientY - t[1].clientY;
+        return Math.hypot(dx, dy);
+      }
+
+      lbStage.addEventListener("touchstart", function (e) {
+        if (e.touches.length === 2) {
+          pinchStartDist = touchDist(e.touches);
+          pinchStartScale = zoomScale;
+        } else if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
         }
       }, { passive: true });
 
-      /* 4. 火漆信封与心动计数 */
+      lbStage.addEventListener("touchmove", function (e) {
+        if (e.touches.length === 2 && pinchStartDist > 0) {
+          e.preventDefault();
+          applyZoom(pinchStartScale * (touchDist(e.touches) / pinchStartDist));
+        }
+      }, { passive: false });
+
+      lbStage.addEventListener("touchend", function (e) {
+        if (e.touches.length === 0 && pinchStartDist > 0) {
+          pinchStartDist = 0;
+          return;
+        }
+        if (zoomScale <= 1.05 && e.changedTouches.length === 1) {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 45) {
+            renderLightbox(dx > 0 ? activeIdx - 1 : activeIdx + 1);
+          }
+        }
+      }, { passive: true });
+
+      /* 5. 火漆信封与心动计数 */
       const envWrap = document.getElementById("envelope-wrap");
       const openLetterBtn = document.getElementById("open-letter-btn");
       const closeLetterBtn = document.getElementById("close-letter-btn");
@@ -1484,7 +1813,7 @@
       const heartBtn = document.getElementById("heart-counter-btn");
       const heartCountEl = document.getElementById("heart-count");
 
-      const STORAGE_KEY = "ours_keepsake_hearts_v1";
+      const STORAGE_KEY = "ours_keepsake_hearts_v2";
       let hearts = 52;
       try {
         const saved = parseInt(localStorage.getItem(STORAGE_KEY), 10);
@@ -1520,10 +1849,9 @@
         addHeart(e.clientX || (rect.left + rect.width / 2), e.clientY || rect.top, true);
       });
 
-      // 空白处轻点飘出一颗小心心（不干扰链接/按钮/灯箱）
       document.addEventListener("click", function (e) {
         if (lightbox.classList.contains("is-open")) return;
-        if (e.target.closest("button, a, [data-lightbox-index]")) return;
+        if (e.target.closest("button, a")) return;
         spawnSpark(e.clientX, e.clientY, false);
       });
     })();
