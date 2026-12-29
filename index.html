@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF6EE" />
+  <title>与你一起的每个瞬间 · Ours</title>
+  <meta name="description" content="把心动的碎片，折进同一页星光里。" />
+  <style>
+    :root {
+      --paper: #FAF6EE;
+      --paper-deep: #F2EADB;
+      --card: #FFFDF9;
+      --ink: #2A2624;
+      --ink-soft: #6C635B;
+      --ink-faint: #9B9086;
+      --line: #E6DDD0;
+      --starlight: #26437D;
+      --starlight-soft: #DCE7F7;
+      --blush: #D98B86;
+      --blush-soft: #F9E6E4;
+      --apricot: #E5B97C;
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+      --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --shadow-paper: 0 14px 36px rgba(42, 38, 36, 0.08), 0 2px 8px rgba(42, 38, 36, 0.04);
+      --shadow-lift: 0 20px 44px rgba(38, 67, 125, 0.12), 0 4px 12px rgba(42, 38, 36, 0.05);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+      background-color: var(--paper);
+    }
+
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(229, 185, 124, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(217, 139, 134, 0.14), transparent 44%),
+        radial-gradient(circle at 50% 78%, rgba(184, 212, 238, 0.2), transparent 52%),
+        var(--paper);
+      line-height: 1.75;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* 柔和细微纸张纹理，纯内联 SVG 无外链 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 16px 76px;
+      overflow-x: clip;
+    }
+
+    .page-shell > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* 顶部极简导航条 */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 4px 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blush), var(--apricot));
+      box-shadow: 0 0 0 4px rgba(217, 139, 134, 0.16);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .top-nav a {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      text-decoration: none;
+      padding: 4px 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .top-nav a:hover,
+    .top-nav a:focus-visible {
+      color: var(--starlight);
+      border-bottom-color: rgba(38, 67, 125, 0.35);
+      outline: none;
+    }
+
+    /* 首屏星夜电影画幅 Hero */
+    .hero-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #1B3678;
+      box-shadow: var(--shadow-lift);
+      border: 1px solid rgba(255, 253, 249, 0.65);
+      min-height: 510px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* 手机端锁定双人居中、完整露出圆月与热气球 */
+      object-position: 41% 48%;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .hero-card:hover .hero-photo {
+      transform: scale(1.025);
+    }
+
+    /* 只压上下边缘，保留中下部人物与热气球清透原色 */
+    .hero-scrim-top {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 48%;
+      background: linear-gradient(180deg, rgba(13, 28, 66, 0.78) 0%, rgba(16, 33, 74, 0.34) 58%, rgba(16, 33, 74, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hero-scrim-bottom {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 36%;
+      background: linear-gradient(0deg, rgba(13, 28, 66, 0.78) 0%, rgba(16, 33, 74, 0.28) 58%, rgba(16, 33, 74, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 2;
+      padding: 26px 20px 0;
+      color: #FFFFFF;
+      max-width: 560px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.2);
+      border: 1px solid rgba(255, 253, 249, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(1.7rem, 6.2vw, 2.85rem);
+      line-height: 1.28;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      text-shadow: 0 3px 20px rgba(10, 20, 48, 0.56);
+    }
+
+    .hero-sub {
+      margin-top: 10px;
+      font-size: clamp(0.9rem, 3.2vw, 1.04rem);
+      color: rgba(255, 252, 246, 0.96);
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 12px rgba(10, 20, 48, 0.48);
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 2;
+      padding: 0 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-caption-note {
+      color: rgba(255, 250, 242, 0.9);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      text-shadow: 0 2px 10px rgba(13, 26, 58, 0.48);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #FFFDF9;
+      color: var(--starlight);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 8px 22px rgba(15, 28, 63, 0.24);
+      transition: transform 0.22s ease, background-color 0.22s ease;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      transform: translateY(-1px);
+      background: #FFF8EE;
+      outline: none;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.18);
+      color: #FFFDF8;
+      font-size: 0.85rem;
+      border: 1px solid rgba(255, 253, 249, 0.34);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: background-color 0.22s ease;
+    }
+
+    .btn-ghost:hover,
+    .btn-ghost:focus-visible {
+      background: rgba(255, 253, 249, 0.28);
+      outline: none;
+    }
+
+    /* 章节容器与标题 */
+    .section-block {
+      margin-top: 52px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 22px;
+      padding: 0 4px;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.38rem, 4.4vw, 1.78rem);
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    .section-desc {
+      font-size: 0.93rem;
+      color: var(--ink-soft);
+      max-width: 56ch;
+    }
+
+    /* 第一章：实拍主角拍立得专题卡 */
+    .spotlight-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow-paper);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      position: relative;
+      max-width: 100%;
+    }
+
+    .spotlight-card > * {
+      min-width: 0;
+    }
+
+    .tape-strip {
+      position: absolute;
+      top: -10px;
+      left: 28px;
+      width: 68px;
+      height: 22px;
+      background: rgba(229, 185, 124, 0.42);
+      border: 1px solid rgba(212, 165, 102, 0.28);
+      transform: rotate(-3deg);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 14px;
+      background: var(--paper-deep);
+      cursor: zoom-in;
+      display: block;
+      width: 100%;
+      border: none;
+      padding: 0;
+      text-align: left;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.035);
+    }
+
+    .photo-frame:focus-visible {
+      outline: 2px solid var(--starlight);
+      outline-offset: 3px;
+    }
+
+    /* 图 6 实拍：3/4 框 + object-position: 56% 10%，完整保住白帽、粉猫发夹、清晰面庞与蓝白领口 */
+    .ratio-portrait-high {
+      aspect-ratio: 3 / 4;
+    }
+
+    .ratio-portrait-high img {
+      object-position: 56% 10%;
+    }
+
+    .spotlight-copy {
+      padding: 4px 6px 6px;
+    }
+
+    .spotlight-tag {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: var(--blush-soft);
+      color: #A65A56;
+      font-size: 0.78rem;
+      margin-bottom: 12px;
+    }
+
+    .spotlight-copy h3 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+
+    .spotlight-copy p {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+
+    .spotlight-hint {
+      font-size: 0.82rem;
+      color: var(--ink-faint);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 第二章 & 第三章：水彩手账双页与拼贴纸艺画廊 */
+    .spread-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .film-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px 12px 18px;
+      box-shadow: var(--shadow-paper);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .ratio-3-4 {
+      aspect-ratio: 3 / 4;
+    }
+
+    /* 轻微缩放 1.045，保持完整活页排版并温柔避开极右下角 3% 边缘印记 */
+    .crop-clean img {
+      transform: scale(1.045);
+      transform-origin: 45% 42%;
+    }
+
+    .crop-clean:hover img {
+      transform: scale(1.075);
+    }
+
+    .pos-sailor img {
+      object-position: 48% 38%;
+    }
+
+    .pos-check img {
+      object-position: 48% 35%;
+    }
+
+    .pos-collage img {
+      object-position: 48% 42%;
+    }
+
+    .pos-duo img {
+      object-position: 50% 46%;
+    }
+
+    .card-meta {
+      padding: 0 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+    }
+
+    .card-stamp {
+      font-size: 0.75rem;
+      color: var(--starlight);
+      background: var(--starlight-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-sub {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    /* 第四章：锁屏彩蛋微缩手机画框 */
+    .phone-showcase {
+      background: linear-gradient(135deg, rgba(255, 253, 249, 0.96), rgba(244, 240, 250, 0.82));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 26px 20px;
+      box-shadow: var(--shadow-paper);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+      justify-items: center;
+      max-width: 100%;
+    }
+
+    .phone-bezel {
+      width: min(236px, 72vw);
+      padding: 9px;
+      border-radius: 36px;
+      background: linear-gradient(145deg, #F5EFE6, #DFD6C9);
+      border: 1px solid rgba(120, 108, 96, 0.22);
+      box-shadow: 0 18px 40px rgba(38, 67, 125, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    .phone-screen {
+      aspect-ratio: 884 / 1916;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #EAF2FF;
+    }
+
+    .phone-screen img {
+      object-position: 50% 50%;
+    }
+
+    .phone-copy {
+      max-width: 440px;
+      text-align: center;
+    }
+
+    .phone-copy h3 {
+      font-family: var(--serif);
+      font-size: 1.36rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .phone-copy p {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+
+    .phone-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--starlight);
+      background: rgba(220, 231, 247, 0.65);
+      padding: 5px 13px;
+      border-radius: 999px;
+    }
+
+    /* 第五章：可拆开“写给你的小情书”火漆信封（全场唯一强交互亮点） */
+    .letter-stage {
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.92), rgba(247, 238, 227, 0.9));
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 32px 18px 34px;
+      box-shadow: var(--shadow-paper);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .envelope-wrap {
+      max-width: 520px;
+      margin: 22px auto 0;
+      position: relative;
+    }
+
+    .envelope-closed {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 214px;
+      margin: 0 auto;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #FBF5EA 0%, #F1E5D3 100%);
+      border: 1px solid #E1D1BC;
+      box-shadow: 0 16px 34px rgba(42, 38, 36, 0.1);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 24px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+
+    .envelope-closed:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 42px rgba(38, 67, 125, 0.14);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 118px;
+      background: linear-gradient(180deg, #F6ECDC 0%, #ECDCC6 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(190, 169, 142, 0.35);
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrap.is-open .envelope-closed {
+      display: none;
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 2;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #E7A29D, #C76F6B 72%, #A6524F 100%);
+      box-shadow: 0 6px 16px rgba(166, 82, 79, 0.38), inset 0 2px 4px rgba(255, 240, 238, 0.45);
+      display: grid;
+      place-items: center;
+      color: #FFF9F5;
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-closed:hover .wax-seal {
+      transform: scale(1.07);
+    }
+
+    .envelope-label {
+      position: relative;
+      z-index: 2;
+      font-family: var(--serif);
+      font-size: 0.96rem;
+      color: var(--ink);
+      letter-spacing: 0.08em;
+    }
+
+    .envelope-sublabel {
+      position: relative;
+      z-index: 2;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      margin-top: 3px;
+    }
+
+    /* 展开后的信纸 */
+    .letter-sheet {
+      display: none;
+      text-align: left;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 33px,
+          rgba(222, 208, 190, 0.45) 34px
+        ),
+        #FFFDF8;
+      border: 1px solid #E6D8C5;
+      border-radius: 16px;
+      padding: 28px 22px 26px;
+      box-shadow: 0 18px 40px rgba(42, 38, 36, 0.09);
+      animation: letterSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .envelope-wrap.is-open .letter-sheet {
+      display: block;
+    }
+
+    .letter-salutation {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--starlight);
+      margin-bottom: 14px;
+    }
+
+    .letter-body p {
+      font-family: var(--serif);
+      font-size: 0.98rem;
+      color: var(--ink);
+      line-height: 2.08;
+      margin-bottom: 10px;
+    }
+
+    .letter-sign {
+      margin-top: 16px;
+      text-align: right;
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    .letter-controls {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-warm {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 139, 134, 0.48);
+      background: var(--blush-soft);
+      color: #9E4E4A;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-warm:hover {
+      background: #F4D8D5;
+      transform: translateY(-1px);
+    }
+
+    .btn-subtle {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* 页脚与心动互动 */
+    .footer {
+      margin-top: 52px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .heart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 18px rgba(42, 38, 36, 0.05);
+      color: var(--ink);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .heart-pill:active {
+      transform: scale(0.96);
+    }
+
+    .heart-pill:hover {
+      border-color: var(--blush);
+    }
+
+    .heart-icon {
+      color: var(--blush);
+      font-size: 1.05rem;
+    }
+
+    .footer-quote {
+      font-family: var(--serif);
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.06em;
+    }
+
+    /* 点击屏幕漂浮的微光爱心 */
+    .floating-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 16px;
+      color: var(--blush);
+      text-shadow: 0 2px 8px rgba(217, 139, 134, 0.35);
+      animation: floatUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      user-select: none;
+    }
+
+    /* 全屏高清灯箱（完整不裁切原图） */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(18, 22, 34, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 26px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+      animation: fadeIn 0.24s ease;
+    }
+
+    .lightbox-bar {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(255, 253, 248, 0.86);
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .lb-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFDF8;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 76vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(20, 26, 42, 0.55);
+      color: #FFFDF8;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .lb-prev { left: 4px; }
+    .lb-next { right: 4px; }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      text-align: center;
+      color: #FFFDF8;
+      max-width: 620px;
+    }
+
+    .lightbox-caption strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .lightbox-caption span {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.86rem;
+      color: rgba(255, 250, 242, 0.78);
+    }
+
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes letterSlide {
+      from { opacity: 0; transform: translateY(16px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 0.95; transform: translate(-50%, -20%) scale(0.85); }
+      100% { opacity: 0; transform: translate(-50%, -95px) scale(1.25); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* 平板与桌面端精致双栏排版 */
+    @media (min-width: 720px) {
+      .page-shell {
+        padding: 26px 28px 92px;
+      }
+
+      .hero-card {
+        min-height: 570px;
+        border-radius: 28px;
+      }
+
+      .hero-photo {
+        object-position: 50% 48%;
+      }
+
+      .hero-top {
+        padding: 42px 44px 0;
+      }
+
+      .hero-bottom {
+        padding: 0 44px 36px;
+      }
+
+      .spotlight-card {
+        grid-template-columns: minmax(280px, 420px) 1fr;
+        gap: 34px;
+        padding: 26px;
+      }
+
+      .spread-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px;
+      }
+
+      .phone-showcase {
+        grid-template-columns: auto 1fr;
+        padding: 34px 44px;
+        gap: 44px;
+        justify-items: start;
+      }
+
+      .phone-copy {
+        text-align: left;
+      }
+
+      .letter-stage {
+        padding: 44px 36px 46px;
+      }
+
+      .letter-sheet {
+        padding: 34px 38px 30px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="回到顶部">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>我们的故事</span>
+      </a>
+      <nav class="top-nav" aria-label="页面导航">
+        <a href="#moments">相册</a>
+        <a href="#keepsake">彩蛋</a>
+        <a href="#letter">小情书</a>
+      </nav>
+    </header>
+
+    <!-- 首屏：星夜海边双人电影画幅（图 7） -->
+    <section id="top" class="hero-card" data-lightbox-index="0" role="region" aria-label="星夜封面">
+      <img
+        class="hero-photo"
+        src="./assets/hero-starlight.jpg"
+        alt="月下热气球之夜，两人在海边星空下并肩微笑"
+        width="1680"
+        height="945"
+        fetchpriority="high"
+      />
+      <div class="hero-scrim-top" aria-hidden="true"></div>
+      <div class="hero-scrim-bottom" aria-hidden="true"></div>
+
+      <div class="hero-top">
+        <div class="hero-kicker">Ours · 专属记忆手账</div>
+        <h1 class="hero-title">与你一起的每个瞬间</h1>
+        <p class="hero-sub">把心动的碎片，折进同一页温柔的星光里。</p>
+      </div>
+
+      <div class="hero-bottom">
+        <p class="hero-caption-note">月下热气球之夜<br />捧着奶茶与棒棒糖并肩看海，晚风和星光都刚好</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#moments" onclick="event.stopPropagation()">翻开相册</a>
+          <button class="btn-ghost" type="button" data-open-index="0">看全图</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第一章：最鲜活的一帧实拍（图 6） -->
+    <section id="moments" class="section-block" aria-labelledby="spotlight-heading">
+      <div class="section-head">
+        <h2 id="spotlight-heading" class="section-title">心动定格</h2>
+        <p class="section-desc">有些画面不需要滤镜，看一眼就会忍不住弯起嘴角。</p>
+      </div>
+
+      <article class="spotlight-card">
+        <span class="tape-strip" aria-hidden="true"></span>
+        <button class="photo-frame ratio-portrait-high" type="button" data-open-index="1" aria-label="查看大图：晴空双马尾">
+          <img
+            src="./assets/portrait-sunny.jpg"
+            alt="戴着白色棒球帽和粉色猫咪发夹的清甜自拍"
+            width="809"
+            height="1600"
+            loading="eager"
+          />
+        </button>
+
+        <div class="spotlight-copy">
+          <span class="spotlight-tag">今日份偏爱</span>
+          <h3>晴空双马尾</h3>
+          <p>
+            奶油蓝白衣领配着帽檐边的小猫发夹，干净透亮得像晴天刚晒过太阳的云朵。每一次看到你认真又可爱的模样，都会觉得平常的日子被悄悄点亮了。
+          </p>
+          <span class="spotlight-hint">轻点任意照片，可全屏查看完整原图</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 第二章：水彩手账双页（图 2 NO.01 + 图 1 NO.02） -->
+    <section class="section-block" aria-labelledby="journal-heading">
+      <div class="section-head">
+        <h2 id="journal-heading" class="section-title">纸页里的水彩手账</h2>
+        <p class="section-desc">两页刚晾干颜料的活页手账，一页明朗，一页温柔。</p>
+      </div>
+
+      <div class="spread-grid">
+        <article class="film-card">
+          <button class="photo-frame ratio-3-4 crop-clean pos-sailor" type="button" data-open-index="2" aria-label="查看大图：晴日水手领">
+            <img
+              src="./assets/journal-01-sailor.jpg"
+              alt="水彩活页手账插画，藏青水手领与比心手势"
+              width="1080"
+              height="1440"
+              decoding="async"
+            />
+          </button>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h3 class="card-title">晴日水手领</h3>
+              <span class="card-stamp">手账 NO.01</span>
+            </div>
+            <p class="card-sub">发间点缀细碎小花，抬手在脸颊边比出半份偏爱。</p>
+          </div>
+        </article>
+
+        <article class="film-card">
+          <button class="photo-frame ratio-3-4 crop-clean pos-check" type="button" data-open-index="3" aria-label="查看大图：格纹蝴蝶结">
+            <img
+              src="./assets/journal-02-check.jpg"
+              alt="水彩活页手账插画，格纹蝴蝶结与燕麦色针织衫"
+              width="1080"
+              height="1440"
+              decoding="async"
+            />
+          </button>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h3 class="card-title">格纹蝴蝶结</h3>
+              <span class="card-stamp">手账 NO.02</span>
+            </div>
+            <p class="card-sub">米白纸页间，藏着一帧安静又柔软的目光。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 第三章：夜色拼贴与并肩小剧场（图 4 + 图 3） -->
+    <section class="section-block" aria-labelledby="duo-heading">
+      <div class="section-head">
+        <h2 id="duo-heading" class="section-title">深夜拼贴与并肩小剧场</h2>
+        <p class="section-desc">有俏皮眨眼的柔光夜晚，也有方寸木台上的并肩相伴。</p>
+      </div>
+
+      <div class="spread-grid">
+        <article class="film-card">
+          <button class="photo-frame ratio-3-4 crop-clean pos-collage" type="button" data-open-index="4" aria-label="查看大图：柔光夜色拼贴">
+            <img
+              src="./assets/collage-night.jpg"
+              alt="牛皮纸与钴蓝撕纸拼贴，俏皮眨眼比耶的柔光夜色"
+              width="1080"
+              height="1440"
+              decoding="async"
+            />
+          </button>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h3 class="card-title">柔光夜色拼贴</h3>
+              <span class="card-stamp">柔光剪贴</span>
+            </div>
+            <p class="card-sub">牛皮纸与钴蓝碎片间，定格俏皮眨眼的晚间小开心。</p>
+          </div>
+        </article>
+
+        <article class="film-card">
+          <button class="photo-frame ratio-3-4 crop-clean pos-duo" type="button" data-open-index="5" aria-label="查看大图：红衣并肩小剧场">
+            <img
+              src="./assets/duo-miniature.jpg"
+              alt="温馨手作纸艺小舞台，两个红衣小人偶并肩站立"
+              width="1080"
+              height="1440"
+              decoding="async"
+            />
+          </button>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h3 class="card-title">红衣并肩小剧场</h3>
+              <span class="card-stamp">双人手作</span>
+            </div>
+            <p class="card-sub">方寸木台与天蓝小窗下，把并肩站立收成童话一角。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 第四章：手机锁屏糖果彩蛋（图 5） -->
+    <section id="keepsake" class="section-block" aria-labelledby="keepsake-heading">
+      <div class="section-head">
+        <h2 id="keepsake-heading" class="section-title">点亮屏幕的小彩蛋</h2>
+        <p class="section-desc">把最喜欢的糖果色梦境，装进每次抬手就能看见的地方。</p>
+      </div>
+
+      <div class="phone-showcase">
+        <div class="phone-bezel">
+          <button class="photo-frame phone-screen" type="button" data-open-index="6" aria-label="查看大图：琉璃糖果梦境">
+            <img
+              src="./assets/lockscreen-dream.jpg"
+              alt="梦幻糖果色锁屏壁纸，蓝紫与蜜桃粉交织的奇幻一隅"
+              width="692"
+              height="1500"
+              decoding="async"
+            />
+          </button>
+        </div>
+
+        <div class="phone-copy">
+          <h3>琉璃糖果梦境</h3>
+          <p>
+            蓝紫、婴儿蓝与蜜桃粉交织出的轻盈一隅，像把所有没说出口的少女心事和甜味都装进了发光的小玻璃球里。点一下屏幕，就能放大看看完整壁纸。
+          </p>
+          <span class="phone-chip">轻点手机画面可全屏浏览</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第五章：可展开“写给你的小情书”火漆信封 -->
+    <section id="letter" class="section-block" aria-labelledby="letter-heading">
+      <div class="letter-stage">
+        <h2 id="letter-heading" class="section-title">写给你的小情书</h2>
+        <p class="section-desc" style="margin: 6px auto 0;">封口还温热着，点一下火漆印章拆开看看。</p>
+
+        <div id="envelope-wrap" class="envelope-wrap">
+          <button
+            id="open-letter-btn"
+            class="envelope-closed"
+            type="button"
+            aria-expanded="false"
+            aria-controls="letter-sheet"
+          >
+            <div class="envelope-flap" aria-hidden="true"></div>
+            <div class="wax-seal" aria-hidden="true">♥</div>
+            <div class="envelope-label">致我最偏爱的你</div>
+            <div class="envelope-sublabel">轻点拆开信封</div>
+          </button>
+
+          <article id="letter-sheet" class="letter-sheet" aria-live="polite">
+            <div class="letter-salutation">亲爱的你：</div>
+            <div class="letter-body">
+              <p>想把这些喜欢你的瞬间好好收起来，于是做了这间只属于我们的小小线上画廊。</p>
+              <p>无论是晴天里干干净净的笑容、水彩手账里安静柔和的侧影，还是星空下并肩喝着奶茶看海的夜晚，只要和你在一起，琐碎的日常就会自然生出光来。</p>
+              <p>往后的每一页都留白给你，我们慢慢添照片、慢慢写故事，把更多普通的日子过成值得反复翻看的纪念。</p>
+            </div>
+            <div class="letter-sign">一直站在你身边的我</div>
+
+            <div class="letter-controls">
+              <button id="send-love-btn" class="btn-warm" type="button">送出一颗心动 ♥</button>
+              <button id="close-letter-btn" class="btn-subtle" type="button">轻轻合上信封</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button id="heart-counter-btn" class="heart-pill" type="button">
+        <span class="heart-icon" aria-hidden="true">♥</span>
+        <span>已收藏心动</span>
+        <strong id="heart-count">52</strong>
+        <span>次</span>
+      </button>
+      <p class="footer-quote">岁岁常欢愉，帧帧皆是你 · Ours</p>
+    </footer>
+  </main>
+
+  <!-- 全屏高清灯箱 -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="全屏照片查看器">
+    <div class="lightbox-bar">
+      <span id="lb-counter">1 / 7</span>
+      <button id="lb-close" class="lb-close" type="button" aria-label="关闭大图">×</button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="上一张">‹</button>
+      <img id="lb-img" src="" alt="" />
+      <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="下一张">›</button>
+    </div>
+
+    <div class="lightbox-caption">
+      <strong id="lb-title"></strong>
+      <span id="lb-desc"></span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PHOTOS = [
+        {
+          src: "./assets/hero-starlight.jpg",
+          title: "月下热气球之夜",
+          desc: "捧着奶茶与棒棒糖并肩看海，晚风和星光都刚好。"
+        },
+        {
+          src: "./assets/portrait-sunny.jpg",
+          title: "晴空双马尾",
+          desc: "奶油蓝白衣领配粉色猫咪发夹，干净透亮的日常定格。"
+        },
+        {
+          src: "./assets/journal-01-sailor.jpg",
+          title: "晴日水手领 · NO.01",
+          desc: "发间点缀细碎小花，抬手在脸颊边比出半份偏爱。"
+        },
+        {
+          src: "./assets/journal-02-check.jpg",
+          title: "格纹蝴蝶结 · NO.02",
+          desc: "米白纸页间，藏着一帧安静又柔软的目光。"
+        },
+        {
+          src: "./assets/collage-night.jpg",
+          title: "柔光夜色拼贴",
+          desc: "牛皮纸与钴蓝碎片间，定格俏皮眨眼的晚间小开心。"
+        },
+        {
+          src: "./assets/duo-miniature.jpg",
+          title: "红衣并肩小剧场",
+          desc: "方寸木台与天蓝小窗下，把并肩站立收成童话一角。"
+        },
+        {
+          src: "./assets/lockscreen-dream.jpg",
+          title: "琉璃糖果梦境",
+          desc: "蓝紫与蜜桃粉交织的奇幻一隅，藏着柔软少女心事。"
+        }
+      ];
+
+      /* 1. 轻盈浮动光斑画布（自动尊重减少动画偏好） */
+      const canvas = document.getElementById("ambient-canvas");
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (canvas && canvas.getContext && !reduceMotion) {
+        const ctx = canvas.getContext("2d");
+        let w = 0, h = 0;
+        const dots = [];
+        const colors = [
+          "rgba(229, 185, 124, 0.28)",
+          "rgba(217, 139, 134, 0.24)",
+          "rgba(184, 212, 238, 0.30)"
+        ];
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        resize();
+        window.addEventListener("resize", resize, { passive: true });
+
+        const count = w < 640 ? 16 : 26;
+        for (let i = 0; i < count; i++) {
+          dots.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 2.2 + Math.random() * 5.2,
+            vx: (Math.random() - 0.5) * 0.16,
+            vy: -0.12 - Math.random() * 0.2,
+            phase: Math.random() * Math.PI * 2,
+            color: colors[i % colors.length]
+          });
+        }
+
+        function tick() {
+          ctx.clearRect(0, 0, w, h);
+          for (const d of dots) {
+            d.x += d.vx + Math.sin(d.phase) * 0.08;
+            d.y += d.vy;
+            d.phase += 0.012;
+            if (d.y < -12) {
+              d.y = h + 12;
+              d.x = Math.random() * w;
+            }
+            if (d.x < -12) d.x = w + 12;
+            if (d.x > w + 12) d.x = -12;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            ctx.fillStyle = d.color;
+            ctx.fill();
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      /* 2. 轻点微光爱心特效 */
+      const SPARKS = ["♥", "✦", "♡"];
+      function spawnSpark(x, y, burst) {
+        if (reduceMotion) return;
+        const n = burst ? 6 : 1;
+        for (let i = 0; i < n; i++) {
+          const el = document.createElement("span");
+          el.className = "floating-spark";
+          el.textContent = SPARKS[Math.floor(Math.random() * SPARKS.length)];
+          const dx = burst ? (Math.random() - 0.5) * 90 : (Math.random() - 0.5) * 16;
+          const dy = burst ? (Math.random() - 0.5) * 32 : 0;
+          el.style.left = (x + dx) + "px";
+          el.style.top = (y + dy) + "px";
+          el.style.fontSize = (13 + Math.random() * 8) + "px";
+          el.style.color = i % 2 === 0 ? "#D98B86" : "#E5B97C";
+          document.body.appendChild(el);
+          setTimeout(function () { el.remove(); }, 1060);
+        }
+      }
+
+      /* 3. 全屏高清灯箱 */
+      const lightbox = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lb-img");
+      const lbTitle = document.getElementById("lb-title");
+      const lbDesc = document.getElementById("lb-desc");
+      const lbCounter = document.getElementById("lb-counter");
+      let activeIdx = 0;
+
+      function renderLightbox(idx) {
+        activeIdx = (idx + PHOTOS.length) % PHOTOS.length;
+        const item = PHOTOS[activeIdx];
+        lbImg.src = item.src;
+        lbImg.alt = item.title;
+        lbTitle.textContent = item.title;
+        lbDesc.textContent = item.desc;
+        lbCounter.textContent = (activeIdx + 1) + " / " + PHOTOS.length;
+      }
+
+      function openLightbox(idx) {
+        renderLightbox(idx);
+        lightbox.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-open-index]").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          openLightbox(Number(btn.getAttribute("data-open-index")) || 0);
+        });
+      });
+
+      const heroCard = document.querySelector("[data-lightbox-index]");
+      if (heroCard) {
+        heroCard.addEventListener("click", function () {
+          openLightbox(0);
+        });
+      }
+
+      document.getElementById("lb-close").addEventListener("click", closeLightbox);
+      document.getElementById("lb-prev").addEventListener("click", function (e) {
+        e.stopPropagation();
+        renderLightbox(activeIdx - 1);
+      });
+      document.getElementById("lb-next").addEventListener("click", function (e) {
+        e.stopPropagation();
+        renderLightbox(activeIdx + 1);
+      });
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      window.addEventListener("keydown", function (e) {
+        if (!lightbox.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") renderLightbox(activeIdx - 1);
+        if (e.key === "ArrowRight") renderLightbox(activeIdx + 1);
+      });
+
+      // 移动端左右滑切图
+      let touchStartX = 0;
+      lightbox.addEventListener("touchstart", function (e) {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      lightbox.addEventListener("touchend", function (e) {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 42) {
+          renderLightbox(dx > 0 ? activeIdx - 1 : activeIdx + 1);
+        }
+      }, { passive: true });
+
+      /* 4. 火漆信封与心动计数 */
+      const envWrap = document.getElementById("envelope-wrap");
+      const openLetterBtn = document.getElementById("open-letter-btn");
+      const closeLetterBtn = document.getElementById("close-letter-btn");
+      const sendLoveBtn = document.getElementById("send-love-btn");
+      const heartBtn = document.getElementById("heart-counter-btn");
+      const heartCountEl = document.getElementById("heart-count");
+
+      const STORAGE_KEY = "ours_keepsake_hearts_v1";
+      let hearts = 52;
+      try {
+        const saved = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+        if (!Number.isNaN(saved) && saved >= 52) hearts = saved;
+      } catch (_) {}
+      heartCountEl.textContent = String(hearts);
+
+      function addHeart(x, y, burst) {
+        hearts += 1;
+        heartCountEl.textContent = String(hearts);
+        try { localStorage.setItem(STORAGE_KEY, String(hearts)); } catch (_) {}
+        spawnSpark(x, y, burst);
+      }
+
+      openLetterBtn.addEventListener("click", function (e) {
+        envWrap.classList.add("is-open");
+        openLetterBtn.setAttribute("aria-expanded", "true");
+        spawnSpark(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, true);
+      });
+
+      closeLetterBtn.addEventListener("click", function () {
+        envWrap.classList.remove("is-open");
+        openLetterBtn.setAttribute("aria-expanded", "false");
+      });
+
+      sendLoveBtn.addEventListener("click", function (e) {
+        const rect = sendLoveBtn.getBoundingClientRect();
+        addHeart(e.clientX || (rect.left + rect.width / 2), e.clientY || rect.top, true);
+      });
+
+      heartBtn.addEventListener("click", function (e) {
+        const rect = heartBtn.getBoundingClientRect();
+        addHeart(e.clientX || (rect.left + rect.width / 2), e.clientY || rect.top, true);
+      });
+
+      // 空白处轻点飘出一颗小心心（不干扰链接/按钮/灯箱）
+      document.addEventListener("click", function (e) {
+        if (lightbox.classList.contains("is-open")) return;
+        if (e.target.closest("button, a, [data-lightbox-index]")) return;
+        spawnSpark(e.clientX, e.clientY, false);
+      });
+    })();
+  </script>
+</body>
+</html>
